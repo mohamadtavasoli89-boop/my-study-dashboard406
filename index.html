@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sahebeh dentist 🦷</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+:root{
+ --bg:#faf9fc;--card:#fff;--ink:#383344;
+ --muted:#a19aaa;--line:#eeeaf3;
+ --accent:#a58bd2;--shadow:0 8px 35px #49365d0b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:'Vazirmatn',sans-serif;font-weight:300;
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+header{
+ padding:23px 5%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid var(--line);
+ background:#ffffffd9;
+}
+.brand{font-size:19px;font-weight:500;letter-spacing:.3px}
+.brand span{color:#a58bd2}
+.date{font-size:11px;color:var(--muted)}
+main{max-width:1150px;margin:auto;padding:25px 20px}
+.top{
+ display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;
+ margin-bottom:18px;
+}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:17px;padding:17px;box-shadow:var(--shadow);
+}
+.smalltitle{font-size:10px;color:var(--muted);margin-bottom:12px}
+.countdown{text-align:left}
+.countdown strong{font-size:27px;font-weight:400;color:#9a83c3}
+.countdown p{font-size:10px;color:var(--muted);margin:3px 0}
+.rewardbox{min-height:110px}
+.rewards{
+ display:flex;gap:9px;overflow-x:auto;padding:5px 0;
+ scrollbar-width:thin;
+}
+.reward{
+ min-width:48px;height:53px;border-radius:12px;
+ background:#f7f4fa;border:1px solid #eee8f5;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:1px;font-size:21px;
+}
+.reward span{font-size:8px;color:#a49baa}
+.reward.locked{filter:grayscale(1);opacity:.28}
+.candle{background:#fff8ec;border-color:#f5e5ce}
+.candle.lit{background:#fff0d6;border-color:#e8bc73}
+.candle.lit .flame{color:#e99a36}
+.candle .flame{font-size:22px}
+.section-title{
+ font-size:12px;font-weight:500;margin:23px 2px 12px;
+}
+.mainlayout{
+ display:grid;grid-template-columns:1.55fr .85fr;gap:15px;
+}
+.timer-card{text-align:center;padding:25px 15px}
+.timer-wrap{
+ width:230px;height:230px;position:relative;
+ margin:10px auto 18px;
+}
+.timer-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.track{fill:none;stroke:#f0edf3;stroke-width:6}
+.progress{
+ fill:none;stroke:var(--accent);stroke-width:6;
+ stroke-linecap:round;stroke-dasharray:565.49;
+ stroke-dashoffset:565.49;transition:stroke-dashoffset .4s;
+}
+.timer-center{
+ position:absolute;inset:0;display:flex;
+ flex-direction:column;justify-content:center;align-items:center;
+}
+#clock{font-size:39px;font-weight:300;letter-spacing:1px}
+#clocklabel{font-size:10px;color:var(--muted);margin-top:5px}
+.subjects{
+ display:flex;justify-content:center;gap:7px;flex-wrap:wrap;
+ margin:15px 0;
+}
+.subject{
+ border:1px solid var(--line);background:#fff;
+ border-radius:20px;padding:7px 13px;
+ font-size:10px;color:#777;
+}
+.subject.active{border-color:var(--accent);color:var(--accent);background:#faf7ff}
+.custom{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ font-size:10px;color:var(--muted);
+}
+input[type=color]{width:26px;height:25px;border:0;background:none}
+.duration{
+ display:flex;justify-content:center;gap:7px;margin:17px 0;
+}
+.duration button{
+ border:1px solid var(--line);background:white;
+ padding:6px 12px;border-radius:8px;font-size:10px;color:#777;
+}
+.duration button.active{background:#f4effb;color:#9675c5}
+.controls{display:flex;justify-content:center;gap:9px}
+.action{
+ border:0;border-radius:10px;padding:11px 27px;
+ background:#a58bd2;color:white;font-size:11px;
+}
+.secondary{background:#f4f1f7;color:#83778f}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.stat{padding:16px}
+.stat b{font-size:23px;font-weight:400;display:block}
+.stat small{font-size:9px;color:var(--muted)}
+.target{margin-top:12px}
+.targetbar{
+ height:7px;background:#f0edf3;border-radius:20px;
+ overflow:hidden;margin:12px 0;
+}
+.targetbar div{
+ height:100%;width:0;background:#b69bdc;
+ border-radius:20px;transition:width .5s;
+}
+.targetrow{display:flex;justify-content:space-between;font-size:10px}
+.settings{display:flex;gap:7px;margin-top:12px}
+.settings input{
+ min-width:0;width:100%;border:1px solid var(--line);
+ border-radius:8px;padding:8px;font-size:10px;color:var(--ink);
+ background:#fff;
+}
+.chart-card{margin-top:16px}
+.chart{
+ display:grid;grid-template-columns:repeat(24,minmax(9px,1fr));
+ gap:3px;height:115px;align-items:end;
+ direction:ltr;padding-top:12px;
+}
+.hour{
+ height:100%;display:flex;flex-direction:column-reverse;
+ border-radius:4px;overflow:hidden;background:#f5f3f7;
+ position:relative;
+}
+.segment{width:100%;min-height:0}
+.hourlabels{
+ display:grid;grid-template-columns:repeat(24,minmax(9px,1fr));
+ gap:3px;direction:ltr;margin-top:5px;
+}
+.hourlabels span{text-align:center;font-size:7px;color:#aaa}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:17px}
+.legend span{font-size:9px;color:#8e8796;display:flex;align-items:center;gap:4px}
+.dot{width:7px;height:7px;border-radius:50%}
+.history{margin-top:16px}
+.history-row{
+ display:grid;grid-template-columns:1fr 1fr 1fr;
+ padding:12px 2px;border-bottom:1px solid var(--line);
+ font-size:10px;color:#777;
+}
+.history-row b{font-weight:400;color:#554b60}
+.history-row span:last-child{text-align:left}
+.reward-note{font-size:9px;color:#a49aaa;line-height:2}
+.footer{text-align:center;font-size:9px;color:#b1aab8;padding:30px}
+#celebrate{
+ position:fixed;inset:0;pointer-events:none;z-index:10;
+ width:100%;height:100%;
+}
+@media(max-width:700px){
+ .top{grid-template-columns:1fr 1fr}
+ .rewardbox{grid-column:1/-1;grid-row:2}
+ .mainlayout{grid-template-columns:1fr}
+ main{padding:16px 12px}
+ .timer-wrap{width:210px;height:210px}
+ .chart{height:90px}
+}
+</style>
+</head>
+<body>
+<canvas id="celebrate"></canvas>
+
+<header>
+ <div class="brand">sahebeh <span>dentist 🦷</span></div>
+ <div class="date" id="today"></div>
+</header>
+
+<main>
+ <div class="top">
+  <div class="card">
+   <div class="smalltitle">COUNTDOWN · کنکور</div>
+   <div class="countdown">
+    <strong id="days">—</strong>
+    <p>روز تا هدف بزرگت ✦</p>
+   </div>
+   <div class="settings">
+    <input type="date" id="examDate">
+    <button class="subject" onclick="saveExam()">ثبت</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="smalltitle">DAILY PROGRESS · امروز</div>
+   <div class="countdown">
+    <strong id="topMinutes">۰</strong>
+    <p>دقیقه مطالعه امروز</p>
+   </div>
+   <p class="reward-note">هر دقیقه، یک قدم به روپوش سفید نزدیک‌تر.</p>
+  </div>
+
+  <div class="card rewardbox">
+   <div class="smalltitle">YOUR LITTLE TREASURES · جوایز</div>
+   <div class="rewards" id="rewards"></div>
+   <div class="reward-note">با هر روز مطالعه، یک یادگاری تازه آزاد می‌شود.</div>
+  </div>
+ </div>
+
+ <div class="mainlayout">
+  <div class="card timer-card">
+   <div class="smalltitle">FOCUS SESSION · زمان تمرکز</div>
+   <div class="timer-wrap">
+    <svg viewBox="0 0 200 200">
+     <circle class="track" cx="100" cy="100" r="90"/>
+     <circle class="progress" id="progress" cx="100" cy="100" r="90"/>
+    </svg>
+    <div class="timer-center">
+     <div id="clock">۰۰:۳۰:۰۰</div>
+     <div id="clocklabel">آماده شروع یک جلسه</div>
+    </div>
+   </div>
+
+   <div class="subjects" id="subjects">
+    <button class="subject active" data-name="زیست" data-color="#D6B65B">زیست</button>
+    <button class="subject" data-name="شیمی" data-color="#75A9C9">شیمی</button>
+    <button class="subject" data-name="فیزیک" data-color="#A58BD2">فیزیک</button>
+    <button class="subject" data-name="ریاضی" data-color="#D78DAD">ریاضی</button>
+    <button class="subject" data-name="عمومی" data-color="#86B69D">عمومی</button>
+   </div>
+
+   <div class="custom">
+    رنگ دلخواه درس
+    <input type="color" id="colorPicker" value="#D6B65B">
+    <span id="selectedName">زیست</span>
+   </div>
+
+   <div class="duration">
+    <button data-min="25">۲۵ دقیقه</button>
+    <button data-min="30" class="active">۳۰ دقیقه</button>
+    <button data-min="45">۴۵ دقیقه</button>
+    <button data-min="60">۶۰ دقیقه</button>
+    <button data-min="90">۹۰ دقیقه</button>
+   </div>
+
+   <div class="controls">
+    <button class="action" id="startBtn" onclick="startTimer()">شروع مطالعه</button>
+    <button class="action secondary" onclick="resetTimer()">بازنشانی</button>
+   </div>
+  </div>
+
+  <div>
+   <div class="stats">
+    <div class="card stat">
+     <small>مطالعه امروز</small>
+     <b id="totalHours">۰:۰۰</b>
+     <small>ساعت</small>
+    </div>
+    <div class="card stat">
+     <small>روزهای فعال</small>
+     <b id="activeDays">۰</b>
+     <small>روز مطالعه</small>
+    </div>
+    <div class="card stat">
+     <small>کل مطالعه</small>
+     <b id="allHours">۰</b>
+     <small>ساعت</small>
+    </div>
+    <div class="card stat">
+     <small>رکورد روزانه</small>
+     <b id="record">۰</b>
+     <small>دقیقه</small>
+    </div>
+   </div>
+
+   <div class="card target">
+    <div class="smalltitle">DAILY GOAL · هدف روزانه</div>
+    <div class="targetrow">
+     <span>پیشرفت امروز</span>
+     <b id="targetText">۰٪</b>
+    </div>
+    <div class="targetbar"><div id="targetBar"></div></div>
+    <div class="targetrow">
+     <span id="targetDone">۰ دقیقه</span>
+     <span id="targetValue">هدف: ۳۰۰ دقیقه</span>
+    </div>
+    <div class="settings">
+     <input type="number" id="goalInput" min="1" max="1440" placeholder="هدف روزانه (دقیقه)">
+     <button class="subject" onclick="saveGoal()">ثبت هدف</button>
+    </div>
+    <p class="reward-note">با تکمیل هدف، جشن کوچکی در انتظارت است ✨</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="card chart-card">
+  <div class="smalltitle">24 HOURS · نقشه مطالعه شبانه‌روز</div>
+  <div class="chart" id="chart"></div>
+  <div class="hourlabels" id="hourlabels"></div>
+  <div class="legend" id="legend"></div>
+  <p class="reward-note">هر رنگ نشان‌دهنده زمان مطالعه یک درس در همان ساعت است.</p>
+ </div>
+
+ <div class="card history">
+  <div class="smalltitle">150 DAYS · آرشیو مسیر مطالعه</div>
+  <div class="history-row">
+   <b>تاریخ</b><b>مدت مطالعه</b><span>وضعیت</span>
+  </div>
+  <div id="history"></div>
+ </div>
+
+ <div class="footer">made with love · one day closer to dentistry 🦷</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const dataKey='sahebeh_dentist_v1';
+
+let db=JSON.parse(localStorage.getItem(dataKey)||'null')||{
+ sessions:[],goal:300,exam:'',firstDay:todayKey()
+};
+let selected='زیست',color='#D6B65B';
+let duration=1800,remaining=1800,elapsed=0;
+let running=false,interval=null,finishedCelebrated=false;
+
+function save(){localStorage.setItem(dataKey,JSON.stringify(db))}
+function daySessions(day=todayKey()){
+ return db.sessions.filter(s=>s.day===day);
+}
+function minutes(day=todayKey()){
+ return daySessions(day).reduce((a,s)=>a+s.seconds,0)/60;
+}
+function totalMinutes(){
+ return db.sessions.reduce((a,s)=>a+s.seconds,0)/60;
+}
+function fmt(sec){
+ let h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.floor(sec%60);
+ return [h,m,s].map(x=>String(x).padStart(2,'0')).join(':')
+ .replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+function selectSubject(btn){
+ document.querySelectorAll('.subject[data-name]').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ selected=btn.dataset.name;color=btn.dataset.color;
+ $('colorPicker').value=color;
+ $('selectedName').textContent=selected;
+ document.documentElement.style.setProperty('--accent',color);
+ updateClock();
+}
+document.querySelectorAll('.subject[data-name]').forEach(b=>{
+ b.onclick=()=>selectSubject(b);
+});
+$('colorPicker').oninput=e=>{
+ color=e.target.value;
+ document.documentElement.style.setProperty('--accent',color);
+ document.querySelectorAll('.subject[data-name]').forEach(b=>b.classList.remove('active'));
+ $('selectedName').textContent=selected+' · رنگ دلخواه';
+};
+document.querySelectorAll('.duration button').forEach(b=>{
+ b.onclick=()=>{
+  if(running)return;
+  document.querySelectorAll('.duration button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  duration=Number(b.dataset.min)*60;
+  remaining=duration;elapsed=0;updateClock();
+ };
+});
+function updateClock(){
+ $('clock').textContent=fmt(remaining);
+ $('progress').style.strokeDashoffset=565.49*(1-elapsed/duration);
+}
+function startTimer(){
+ if(running){
+  clearInterval(interval);running=false;
+  $('startBtn').textContent='ادامه مطالعه';
+  $('clocklabel').textContent='موقتاً متوقف شده';
+  return;
+ }
+ running=true;
+ $('startBtn').textContent='توقف موقت';
+ $('clocklabel').textContent=selected+' · در حال مطالعه';
+ interval=setInterval(()=>{
+  remaining--;elapsed++;
+  updateClock();
+  if(remaining<=0){
+   clearInterval(interval);running=false;
+   finishSession(duration);
+   $('startBtn').textContent='شروع مطالعه';
+  }
+ },1000);
+}
+function resetTimer(){
+ clearInterval(interval);running=false;
+ elapsed=0;remaining=duration;
+ $('startBtn').textContent='شروع مطالعه';
+ $('clocklabel').textContent='آماده شروع یک جلسه';
+ updateClock();
+}
+function finishSession(sec){
+ if(sec<=0)return;
+ let now=new Date();
+ db.sessions.push({
+  day:todayKey(),time:now.toISOString(),
+  hour:now.getHours(),seconds:sec,
+  subject:selected,color
+ });
+ save();resetTimer();render();
+}
+function saveGoal(){
+ let n=Number($('goalInput').value);
+ if(n<1||n>1440)return alert('هدف باید بین ۱ تا ۱۴۴۰ دقیقه باشد.');
+ db.goal=n;save();render();
+}
+function saveExam(){
+ db.exam=$('examDate').value;save();render();
+}
+function updateCountdown(){
+ if(!db.exam){$('days').textContent='—';return}
+ let d=new Date(db.exam+'T00:00:00');
+ let now=new Date();now.setHours(0,0,0,0);
+ let diff=Math.ceil((d-now)/86400000);
+ $('days').textContent=fa(Math.max(0,diff));
+}
+const icons=[
+ '🌷','🕯️','🦋','💎','🌙','🪷','🪞','🧸','⭐','🌸',
+ '🪻','🐚','🦢','🍒','🎀','💐','🧿','🌼','🪸','✨',
+ '🪴','🪄','💫','🪺','🕊️','🌺','🍓','🪷','💍','🦚',
+ '🌹','☁️','🪻','🦩','🍀','🪸','🪵','🪷','🦔','🌻',
+ '🪙','🦪','🧁','🫧','🪭','🐇','🌿','🍇','🪻','🌟'
+];
+function renderRewards(){
+ let active=[...new Set(db.sessions.map(s=>s.day))].sort();
+ let html='';
+ for(let i=0;i<150;i++){
+  let unlocked=i<active.length;
+  html+=`<div class="reward ${unlocked?'':'locked'}">
+   ${icons[i%icons.length]}<span>${fa(i+1)}</span></div>`;
+ }
+ let lit=minutes()>=500;
+ html+=`<div class="reward candle ${lit?'lit':''}">
+  <span class="flame">${lit?'🔥':'🕯️'}</span><span>شمع ۵۰۰</span></div>`;
+ $('rewards').innerHTML=html;
+}
+function renderChart(){
+ let html='',labels='',legend={};
+ for(let h=0;h<24;h++){
+  let ss=daySessions().filter(s=>s.hour===h);
+  let sum=ss.reduce((a,s)=>a+s.seconds,0);
+  html+='<div class="hour" title="'+fa(h)+':۰۰">';
+  ss.forEach(s=>{
+   let height=sum?100*s.seconds/sum:0;
+   html+=`<div class="segment" style="height:${height}%;background:${s.color}"></div>`;
+   legend[s.subject]=s.color;
+  });
+  html+='</div>';
+  labels+=`<span>${h%3===0?fa(h):''}</span>`;
+ }
+ $('chart').innerHTML=html;$('hourlabels').innerHTML=labels;
+ $('legend').innerHTML=Object.entries(legend).map(([n,c])=>
+ `<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('');
+}
+function renderHistory(){
+ let days=[];
+ for(let i=0;i<150;i++){
+  let d=new Date();d.setDate(d.getDate()-i);
+  let key=d.toLocaleDateString('en-CA');
+  days.push({key,mins:minutes(key)});
+ }
+ $('history').innerHTML=days.map(x=>`
+ <div class="history-row">
+ <span>${x.key}</span>
+ <b>${fa(Math.floor(x.mins/60))} ساعت و ${fa(Math.floor(x.mins%60))} دقیقه</b>
+ <span>${x.mins>0?'✦ مطالعه شد':'—'}</span>
+ </div>`).join('');
+}
+function render(){
+ let m=minutes();
+ $('topMinutes').textContent=fa(Math.floor(m));
+ $('totalHours').textContent=fa(Math.floor(m/60))+':'+String(Math.floor(m%60)).padStart(2,'0');
+ $('allHours').textContent=fa(Math.floor(totalMinutes()/60));
+ $('activeDays').textContent=fa(new Set(db.sessions.map(s=>s.day)).size);
+ let best={};
+ db.sessions.forEach(s=>best[s.day]=(best[s.day]||0)+s.seconds/60);
+ $('record').textContent=fa(Math.floor(Math.max(0,...Object.values(best))));
+ let pct=Math.min(100,m/db.goal*100);
+ $('targetBar').style.width=pct+'%';
+ $('targetText').textContent=fa(Math.floor(pct))+'٪';
+ $('targetDone').textContent=fa(Math.floor(m))+' دقیقه';
+ $('targetValue').textContent='هدف: '+fa(db.goal)+' دقیقه';
+ $('goalInput').value=db.goal;
+ $('examDate').value=db.exam;
+ updateCountdown();renderRewards();renderChart();renderHistory();
+ if(m>=db.goal&&!finishedCelebrated){
+  finishedCelebrated=true;celebrate();
+ }
+ if(m<db.goal)finishedCelebrated=false;
+}
+function celebrate(){
+ let c=$('celebrate'),ctx=c.getContext('2d');
+ c.width=innerWidth;c.height=innerHeight;
+ let particles=Array.from({length:110},()=>({
+  x:Math.random()*c.width,y:-20-Math.random()*c.height/2,
+  vx:(Math.random()-.5)*5,vy:2+Math.random()*5,
+  color:['#c9a8e9','#e9b9cf','#e9d39b','#a9cdb8'][Math.floor(Math.random()*4)],
+  size:3+Math.random()*5
+ }));
+ let frames=0;
+ function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  particles.forEach(p=>{
+   p.x+=p.vx;p.y+=p.vy;
+   ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size);
+  });
+  frames++;
+  if(frames<100)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,c.width,c.height);
+ }
+ draw();
+}
+$('today').textContent=new Date().toLocaleDateString('fa-IR',{
+ weekday:'long',year:'numeric',month:'long',day:'numeric'
+});
+$('progress').style.strokeDashoffset=565.49;
+updateClock();render();
+</script>
+</body>
+</html>
