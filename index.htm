@@ -1,0 +1,1075 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f8fc">
+<title>sahebeh dentist 🦷</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f7f8fc;
+ --white:#ffffff;
+ --ink:#24243a;
+ --muted:#9294a9;
+ --line:#eeeef5;
+ --purple:#9878ed;
+ --blue:#6c9df5;
+ --pink:#ed8eaf;
+ --green:#66c9ac;
+ --gold:#e7b75e;
+ --shadow:0 12px 40px rgba(48,45,91,.055);
+ --radius:22px;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:
+ radial-gradient(circle at 5% 5%,#eee9ff 0,transparent 25%),
+ radial-gradient(circle at 95% 15%,#e8f4ff 0,transparent 25%),
+ var(--bg);
+ color:var(--ink);
+ font-family:'Vazirmatn',sans-serif;
+}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.app{max-width:1450px;margin:auto;padding:28px 25px 55px}
+
+/* HEADER */
+.header{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:28px;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+ width:53px;height:53px;border-radius:18px;
+ display:grid;place-items:center;font-size:27px;
+ background:linear-gradient(135deg,#e9e1ff,#dff5f5);
+ box-shadow:0 8px 20px #a18ae52b;
+}
+.brand h1{font-size:23px;margin:0;font-weight:900;letter-spacing:-.7px}
+.brand p{font-size:10px;color:var(--muted);margin:2px 0 0;letter-spacing:2px}
+.today-date{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:11px 16px;
+ font-size:12px;color:#777990;
+}
+
+/* COMMON */
+.card{
+ background:rgba(255,255,255,.94);
+ border:1px solid #eeedf5;
+ border-radius:var(--radius);
+ box-shadow:var(--shadow);
+}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:19px;
+}
+.section-head h2{font-size:15px;margin:0;font-weight:800}
+.section-head span{font-size:10px;color:var(--muted)}
+.btn{
+ border:0;border-radius:12px;padding:10px 17px;
+ background:linear-gradient(135deg,#a58af2,#8a79e7);
+ color:white;font-size:12px;font-weight:700;
+ box-shadow:0 5px 15px #9d83eb35;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.light{
+ background:#f3f0ff;color:#8669db;box-shadow:none;
+ border:1px solid #ebe5ff;
+}
+input,select{
+ border:1px solid #e9e8f1;background:#fafaff;
+ border-radius:11px;padding:10px;color:var(--ink);
+ outline:none;min-width:0;
+}
+input:focus,select:focus{border-color:#a58af2}
+
+/* HERO */
+.hero{
+ display:grid;grid-template-columns:1.35fr .85fr;
+ gap:17px;margin-bottom:18px;
+}
+.exam{
+ padding:23px 25px;display:flex;
+ align-items:center;justify-content:space-between;
+ position:relative;overflow:hidden;
+ background:linear-gradient(120deg,#fff,#faf8ff);
+}
+.exam:after{
+ content:"";position:absolute;width:180px;height:180px;
+ border-radius:50%;background:#a68bf20d;
+ left:-50px;top:-80px;
+}
+.eyebrow{font-size:11px;color:var(--muted)}
+.exam h2{font-size:19px;margin:7px 0}
+.exam p{font-size:11px;color:var(--muted);margin:0}
+.exam-form{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.exam-form input{font-size:11px}
+.days{
+ font-size:48px;font-weight:900;color:#9c80eb;
+ direction:ltr;line-height:1;text-align:center;
+ min-width:105px;z-index:1;
+}
+.days small{display:block;font-size:11px;color:var(--muted);margin-top:9px;font-weight:500}
+
+/* GOAL */
+.goal{padding:21px 23px}
+.goal-top{display:flex;justify-content:space-between;align-items:center}
+.goal-top strong{font-size:14px}
+.percent{color:#977ce5;font-size:12px;font-weight:800}
+.goal-number{font-size:29px;font-weight:900;margin-top:10px;direction:ltr;text-align:right}
+.goal-number small{font-size:12px;color:var(--muted);font-weight:500}
+.progress{height:9px;background:#f0eff6;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{
+ height:100%;width:0;border-radius:20px;
+ background:linear-gradient(90deg,#a58af2,#6ecdb6);
+ transition:width .5s;
+}
+.goal-bottom{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.goal-setting{display:flex;gap:7px;margin-top:13px}
+.goal-setting input{width:85px}
+
+/* MAIN */
+.main{
+ display:grid;grid-template-columns:1.12fr .88fr;gap:18px;
+}
+.timer-card{padding:24px}
+.subjects{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:19px}
+.subject{
+ display:flex;align-items:center;gap:7px;
+ border:1px solid #ecebf3;background:#fff;
+ border-radius:12px;padding:9px 13px;
+ font-size:11px;color:#62647c;transition:.2s;
+}
+.subject i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.subject.active{
+ border-color:var(--c);
+ background:color-mix(in srgb,var(--c) 10%,white);
+ color:var(--ink);
+ box-shadow:0 3px 12px color-mix(in srgb,var(--c) 15%,transparent);
+}
+.add-subject{
+ border:1px dashed #c9c4dc;background:white;
+ border-radius:12px;padding:8px 12px;color:#8f82b9;font-size:11px;
+}
+.timer-box{
+ --timer-color:#a58af2;
+ text-align:center;padding:32px 15px 25px;
+ border-radius:22px;
+ border:1px solid color-mix(in srgb,var(--timer-color) 25%,white);
+ background:
+ radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--timer-color) 10%,white),transparent 65%),
+ #fcfbff;
+ transition:.3s;
+}
+.timer-label{font-size:12px;color:#85869b}
+.timer{
+ font-size:clamp(48px,7vw,72px);
+ color:var(--timer-color);
+ font-weight:800;letter-spacing:2px;
+ direction:ltr;font-variant-numeric:tabular-nums;
+ margin:10px 0;text-shadow:0 5px 20px color-mix(in srgb,var(--timer-color) 20%,transparent);
+}
+.timer-state{font-size:11px;color:var(--muted)}
+.timer-actions{display:flex;justify-content:center;gap:9px;margin-top:20px;flex-wrap:wrap}
+.timer-actions button{min-width:110px}
+.pause-btn{background:#edf5ff;color:#6193e8;box-shadow:none}
+.stop-btn{background:#fff0f2;color:#db8298;box-shadow:none}
+.timer-foot{font-size:10px;color:var(--muted);margin-top:17px}
+.timer-foot b{color:#77758d}
+
+/* SIDE */
+.side{display:grid;gap:17px}
+.reward{padding:21px;overflow:hidden;position:relative}
+.reward:before{
+ content:"";position:absolute;width:180px;height:180px;
+ background:#f5dba52b;border-radius:50%;
+ bottom:-110px;left:-60px;filter:blur(8px);
+}
+.reward-stage{
+ height:155px;display:grid;place-items:center;position:relative;
+}
+.reward-ring{
+ position:absolute;width:125px;height:125px;border-radius:50%;
+ border:1px solid #e9d8b8;
+ box-shadow:0 0 30px #f4dcae22,inset 0 0 25px #f4dcae20;
+}
+.candle{
+ width:45px;height:83px;position:relative;margin-top:30px;
+ border-radius:9px 9px 6px 6px;
+ background:linear-gradient(90deg,#d0a47c,#f7dfb5 45%,#d1a17a);
+ box-shadow:inset 4px 0 8px #fff8,0 12px 22px #9b76542b;
+ opacity:.5;transition:.5s;
+}
+.candle:after{
+ content:"";position:absolute;top:-9px;left:20px;
+ width:5px;height:13px;background:#4b3932;border-radius:4px;
+}
+.flame{
+ position:absolute;top:-39px;left:13px;width:20px;height:32px;
+ background:linear-gradient(160deg,#fff8c4,#ffc04b 60%,#f47b34);
+ border-radius:70% 30% 65% 35%;
+ filter:drop-shadow(0 0 9px #f5ad3e);
+ opacity:0;transform-origin:50% 90%;
+}
+.candle.lit{opacity:1}
+.candle.lit .flame{opacity:1;animation:flicker 1.15s infinite alternate}
+@keyframes flicker{
+ 0%{transform:rotate(-8deg) scale(.92,1.05)}
+ 100%{transform:rotate(8deg) scale(1.08,.94)}
+}
+.reward-status{text-align:center;font-size:11px;color:var(--muted)}
+.reward-status b{color:#c49b4c}
+.reward-top{display:flex;justify-content:space-between;align-items:center}
+.reward-top h2{font-size:15px;margin:0}
+.reward-top span{font-size:10px;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{padding:15px 12px}
+.stat small{font-size:10px;color:var(--muted);display:block}
+.stat strong{font-size:20px;display:block;margin-top:5px;direction:ltr;text-align:right}
+.stat em{font-size:9px;color:#aaaabc;font-style:normal}
+
+/* CHARTS */
+.lower{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:18px;margin-top:18px;
+}
+.chart-card,.week-card{padding:21px}
+.chart-wrap{height:215px;width:100%;margin-top:8px}
+canvas{width:100%;height:100%;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:50%}
+.week-list{display:grid;gap:13px;margin-top:18px}
+.week-row{display:grid;grid-template-columns:58px 1fr 52px;gap:9px;align-items:center}
+.week-name{font-size:11px;color:#65677d}
+.week-track{height:10px;border-radius:20px;background:#f0eff5;overflow:hidden;display:flex}
+.week-track i{height:100%;display:block}
+.week-time{font-size:10px;color:#89899d;text-align:left;direction:ltr}
+
+/* HISTORY */
+.history{padding:21px;margin-top:18px}
+.history-list{display:grid;gap:8px}
+.history-row{
+ display:grid;grid-template-columns:1fr auto auto;
+ align-items:center;gap:12px;
+ border:1px solid #f0eff5;background:#fdfdff;
+ border-radius:12px;padding:11px 13px;font-size:11px;
+}
+.history-sub{display:flex;align-items:center;gap:8px}
+.history-sub i{width:8px;height:8px;border-radius:50%}
+.history-time{direction:ltr;font-weight:700;color:#55556e}
+.delete-btn{border:0;background:transparent;color:#c5a1aa;font-size:19px}
+.empty{text-align:center;color:#aaaabc;font-size:11px;padding:25px}
+.footer{text-align:center;font-size:10px;color:#a1a1b3;margin-top:25px}
+
+/* MODAL */
+.modal-bg{
+ position:fixed;inset:0;background:#25223b66;
+ display:none;place-items:center;padding:20px;z-index:10;
+}
+.modal-bg.show{display:grid}
+.modal{
+ width:min(360px,100%);background:white;
+ padding:23px;border-radius:20px;box-shadow:0 20px 70px #0002;
+}
+.modal h3{font-size:16px;margin:0 0 17px}
+.modal label{display:grid;gap:7px;font-size:11px;color:#77778d;margin:12px 0}
+.modal input{width:100%}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.toast{
+ position:fixed;bottom:22px;left:50%;
+ transform:translate(-50%,20px);
+ opacity:0;pointer-events:none;
+ background:#33314b;color:white;padding:12px 19px;
+ border-radius:13px;font-size:12px;transition:.25s;z-index:20;
+ box-shadow:0 8px 25px #0002;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:850px){
+ .hero,.main,.lower{grid-template-columns:1fr}
+ .app{padding:17px 13px 35px}
+}
+@media(max-width:430px){
+ .brand h1{font-size:18px}
+ .brand p{font-size:8px}
+ .today-date{font-size:9px;padding:9px}
+ .exam{padding:19px 15px}
+ .days{font-size:36px;min-width:80px}
+ .timer-card{padding:15px}
+ .timer-actions button{min-width:95px}
+ .stats{gap:6px}
+ .stat{padding:12px 8px}
+ .stat strong{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+ <div class="brand">
+  <div class="logo">🦷</div>
+  <div>
+   <h1>sahebeh dentist</h1>
+   <p>YOUR PERSONAL STUDY PLANNER</p>
+  </div>
+ </div>
+ <div class="today-date" id="todayDate"></div>
+</header>
+
+<!-- EXAM AND GOAL -->
+<section class="hero">
+
+ <div class="card exam">
+  <div style="z-index:1">
+   <div class="eyebrow">A JOURNEY TO YOUR DREAM</div>
+   <h2>شمارش معکوس کنکور</h2>
+   <p id="examCaption">تاریخ کنکورت را وارد کن.</p>
+   <div class="exam-form">
+    <input type="date" id="examDate">
+    <button class="btn" id="saveExam">ثبت تاریخ</button>
+   </div>
+  </div>
+  <div class="days" id="daysLeft">--<small>روز باقی‌مانده</small></div>
+ </div>
+
+ <div class="card goal">
+  <div class="goal-top">
+   <strong>هدف مطالعه امروز</strong>
+   <span class="percent" id="goalPercent">۰٪</span>
+  </div>
+  <div class="goal-number" id="goalNumber">۰:۰۰ <small>از ۵ ساعت</small></div>
+  <div class="progress"><div class="progress-fill" id="goalBar"></div></div>
+  <div class="goal-bottom">
+   <span id="remaining">۵ ساعت باقی مانده</span>
+   <span>DAILY GOAL</span>
+  </div>
+  <div class="goal-setting">
+   <input type="number" id="goalInput" value="5" min="0.1" max="24" step="0.5">
+   <button class="btn light" id="saveGoal">تغییر هدف</button>
+  </div>
+ </div>
+
+</section>
+
+<!-- TIMER -->
+<section class="main">
+
+ <div class="card timer-card">
+  <div class="section-head">
+   <h2>فضای تمرکز من</h2>
+   <span>FOCUS SESSION</span>
+  </div>
+
+  <div class="subjects" id="subjects"></div>
+
+  <div class="timer-box" id="timerBox">
+   <div class="timer-label" id="timerLabel">زیست‌شناسی · زمان مطالعه</div>
+   <div class="timer" id="timer">۰۰:۰۰:۰۰</div>
+   <div class="timer-state" id="timerState">آماده‌ای؟ شروع کن.</div>
+
+   <div class="timer-actions">
+    <button class="btn" id="startBtn">شروع مطالعه</button>
+    <button class="btn pause-btn" id="pauseBtn" disabled>توقف موقت</button>
+    <button class="btn stop-btn" id="stopBtn" disabled>ثبت و پایان</button>
+   </div>
+
+   <div class="timer-foot">
+    درس انتخابی: <b id="activeSubject">زیست‌شناسی</b>
+   </div>
+  </div>
+ </div>
+
+ <div class="side">
+
+  <div class="card reward">
+   <div class="reward-top">
+    <h2>جایزه امروز من</h2>
+    <span id="rewardStatus">در انتظار تلاش تو</span>
+   </div>
+
+   <div class="reward-stage">
+    <div class="reward-ring"></div>
+    <div class="candle" id="candle">
+     <div class="flame"></div>
+    </div>
+   </div>
+
+   <div class="reward-status" id="rewardText">
+    با رسیدن به هدف روزانه، <b>شعله موفقیت</b> روشن می‌شود.
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="card stat">
+    <small>مطالعه امروز</small>
+    <strong id="todayTotal">۰:۰۰</strong>
+    <em>ساعت</em>
+   </div>
+   <div class="card stat">
+    <small>جلسه‌ها</small>
+    <strong id="sessionCount">۰</strong>
+    <em>جلسه</em>
+   </div>
+   <div class="card stat">
+    <small>رکورد روزانه</small>
+    <strong id="bestDay">۰:۰۰</strong>
+    <em>ساعت</em>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- CHARTS -->
+<section class="lower">
+
+ <div class="card chart-card">
+  <div class="section-head">
+   <h2>نمودار ۲۴ ساعت شبانه‌روز</h2>
+   <span>HOURLY STUDY REPORT</span>
+  </div>
+  <div class="chart-wrap">
+   <canvas id="hourChart"></canvas>
+  </div>
+  <div class="legend" id="legend"></div>
+ </div>
+
+ <div class="card week-card">
+  <div class="section-head">
+   <h2>گزارش هفتگی مطالعه</h2>
+   <span>SATURDAY — FRIDAY</span>
+  </div>
+  <div class="week-list" id="weekList"></div>
+ </div>
+
+</section>
+
+<!-- HISTORY -->
+<section class="card history">
+ <div class="section-head">
+  <h2>تاریخچه جلسات مطالعه</h2>
+  <span id="historyCount">۰ جلسه</span>
+ </div>
+ <div class="history-list" id="historyList">
+  <div class="empty">هنوز جلسه‌ای ثبت نشده است.</div>
+ </div>
+</section>
+
+<div class="footer">
+ sahebeh dentist 🦷 · Every minute brings you closer to your dream.
+</div>
+
+</div>
+
+<!-- ADD SUBJECT MODAL -->
+<div class="modal-bg" id="modal">
+ <div class="modal">
+  <h3>افزودن درس جدید</h3>
+  <label>
+   نام درس
+   <input id="newName" placeholder="نام درس را وارد کن">
+  </label>
+  <label>
+   رنگ اختصاصی درس
+   <input type="color" id="newColor" value="#ed8eaf">
+  </label>
+  <div class="modal-actions">
+   <button class="btn light" id="cancelModal">انصراف</button>
+   <button class="btn" id="addSubject">افزودن درس</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+const fa = n => Number(n).toLocaleString("fa-IR");
+const pad = n => String(n).padStart(2,"0");
+
+const format = seconds => {
+ seconds = Math.max(0,Math.floor(seconds));
+ return `${fa(Math.floor(seconds/3600))}:${fa(Math.floor(seconds%3600/60)).padStart(2,"۰")}`;
+};
+
+const clock = seconds => {
+ seconds = Math.max(0,Math.floor(seconds));
+ return `${pad(Math.floor(seconds/3600))}:${pad(Math.floor(seconds%3600/60))}:${pad(seconds%60)}`;
+};
+
+const keyDate = d =>
+ `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+const todayKey = () => keyDate(new Date());
+
+const defaults = [
+ {id:"bio",name:"زیست‌شناسی",color:"#a78bfa"},
+ {id:"chem",name:"شیمی",color:"#ed8eaf"},
+ {id:"phys",name:"فیزیک",color:"#68a5f5"},
+ {id:"math",name:"ریاضی",color:"#60c9aa"},
+ {id:"general",name:"عمومی",color:"#e8b95f"}
+];
+
+let data;
+
+try{
+ data = JSON.parse(localStorage.getItem("sahebeh_dentist_data")) || {};
+}catch(e){data={};}
+
+data.subjects = data.subjects?.length ? data.subjects : defaults;
+data.sessions = Array.isArray(data.sessions) ? data.sessions : [];
+data.goal = Number(data.goal) || 5;
+data.exam = data.exam || "";
+
+let selected = data.subjects[0].id;
+let running = false;
+let paused = false;
+let elapsed = 0;
+let startAt = 0;
+let interval = null;
+
+function save(){
+ localStorage.setItem("sahebeh_dentist_data",JSON.stringify(data));
+}
+
+function notify(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),2400);
+}
+
+function getSubject(id){
+ return data.subjects.find(s=>s.id===id) || data.subjects[0];
+}
+
+function todaySessions(){
+ return data.sessions.filter(s=>s.date===todayKey());
+}
+
+function totalForDay(date){
+ return data.sessions
+ .filter(s=>s.date===date)
+ .reduce((a,s)=>a+s.duration,0);
+}
+
+function totalToday(){
+ return totalForDay(todayKey());
+}
+
+function currentTime(){
+ return elapsed + (running && !paused
+ ? Math.floor((Date.now()-startAt)/1000) : 0);
+}
+
+/* SUBJECTS */
+
+function renderSubjects(){
+ const container=$("subjects");
+ container.innerHTML="";
+
+ data.subjects.forEach(s=>{
+  const button=document.createElement("button");
+  button.className="subject"+(s.id===selected?" active":"");
+  button.style.setProperty("--c",s.color);
+
+  const dot=document.createElement("i");
+  const text=document.createTextNode(s.name);
+  button.append(dot,text);
+
+  button.onclick=()=>{
+   if(running && !paused){
+    notify("ابتدا جلسه را متوقف کن.");
+    return;
+   }
+   selected=s.id;
+   renderSubjects();
+   updateColor();
+  };
+
+  container.appendChild(button);
+ });
+
+ const add=document.createElement("button");
+ add.className="add-subject";
+ add.textContent="+ افزودن درس";
+ add.onclick=()=>$("modal").classList.add("show");
+ container.appendChild(add);
+}
+
+function updateColor(){
+ const s=getSubject(selected);
+ $("timerBox").style.setProperty("--timer-color",s.color);
+ $("timerLabel").textContent=s.name+" · زمان مطالعه";
+ $("activeSubject").textContent=s.name;
+}
+
+/* TIMER */
+
+function renderTimer(){
+ $("timer").textContent=clock(currentTime());
+}
+
+function startTimer(){
+ if(running)return;
+
+ running=true;
+ paused=false;
+ startAt=Date.now();
+
+ $("startBtn").disabled=true;
+ $("pauseBtn").disabled=false;
+ $("stopBtn").disabled=false;
+ $("timerState").textContent="در حال مطالعه؛ با تمرکز ادامه بده.";
+
+ interval=setInterval(()=>{
+  renderTimer();
+ },250);
+}
+
+function pauseTimer(){
+ if(!running)return;
+
+ if(!paused){
+  elapsed=currentTime();
+  paused=true;
+  clearInterval(interval);
+  $("pauseBtn").textContent="ادامه مطالعه";
+  $("timerState").textContent="جلسه موقتاً متوقف شده است.";
+ }else{
+  startAt=Date.now();
+  paused=false;
+  interval=setInterval(renderTimer,250);
+  $("pauseBtn").textContent="توقف موقت";
+  $("timerState").textContent="دوباره شروع کردی؛ عالیه!";
+ }
+ renderTimer();
+}
+
+function stopTimer(){
+ if(!running)return;
+
+ const duration=currentTime();
+
+ clearInterval(interval);
+ running=false;
+ paused=false;
+ elapsed=0;
+
+ if(duration>0){
+  const s=getSubject(selected);
+
+  data.sessions.push({
+   id:Date.now()+Math.random(),
+   subjectId:s.id,
+   subjectName:s.name,
+   color:s.color,
+   duration:duration,
+   date:todayKey(),
+   start:new Date(Date.now()-duration*1000).toISOString(),
+   end:new Date().toISOString()
+  });
+
+  save();
+  notify("زمان مطالعه با موفقیت ثبت شد.");
+ }else{
+  notify("زمانی برای ثبت وجود نداشت.");
+ }
+
+ $("startBtn").disabled=false;
+ $("pauseBtn").disabled=true;
+ $("stopBtn").disabled=true;
+ $("pauseBtn").textContent="توقف موقت";
+ $("timerState").textContent="جلسه پایان یافت؛ خسته نباشی!";
+ renderTimer();
+ renderAll();
+}
+
+/* GOAL AND REWARD */
+
+function renderGoal(){
+ const total=totalToday();
+ const goal=data.goal*3600;
+ const percent=Math.min(100,total/goal*100);
+ const remaining=Math.max(0,goal-total);
+
+ $("goalNumber").innerHTML=
+ `${format(total)} <small>از ${fa(data.goal)} ساعت</small>`;
+
+ $("goalPercent").textContent=fa(Math.floor(percent))+"٪";
+ $("goalBar").style.width=percent+"%";
+
+ $("remaining").textContent=remaining>0
+ ? `${format(remaining)} تا رسیدن به هدف`
+ : "تبریک! هدف امروز کامل شد.";
+
+ const achieved=total>=goal;
+
+ $("candle").classList.toggle("lit",achieved);
+
+ $("rewardStatus").textContent=
+ achieved?"جایزه آزاد شد ✨":"در انتظار تلاش تو";
+
+ $("rewardText").innerHTML=achieved
+ ? "امروز به هدفت رسیدی؛ <b>شعله موفقیت روشن شد!</b>"
+ : "با رسیدن به هدف روزانه، <b>شعله موفقیت</b> روشن می‌شود.";
+}
+
+/* STATISTICS */
+
+function renderStats(){
+ const total=totalToday();
+
+ $("todayTotal").textContent=format(total);
+ $("sessionCount").textContent=fa(todaySessions().length);
+
+ const grouped={};
+
+ data.sessions.forEach(s=>{
+  grouped[s.date]=(grouped[s.date]||0)+s.duration;
+ });
+
+ const best=Math.max(0,...Object.values(grouped));
+ $("bestDay").textContent=format(best);
+}
+
+/* HOURLY CHART */
+
+function renderChart(){
+ const canvas=$("hourChart");
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+
+ canvas.width=Math.max(1,rect.width*ratio);
+ canvas.height=Math.max(1,rect.height*ratio);
+
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+
+ const w=rect.width;
+ const h=rect.height;
+
+ const left=34,right=8,top=12,bottom=27;
+ const pw=w-left-right;
+ const ph=h-top-bottom;
+
+ const hours=Array.from({length:24},()=>({}));
+
+ data.sessions
+ .filter(s=>s.date===todayKey())
+ .forEach(s=>{
+  let cursor=new Date(s.start).getTime();
+  const end=new Date(s.end).getTime();
+
+  while(cursor<end){
+   const date=new Date(cursor);
+   const next=new Date(date);
+   next.setHours(date.getHours()+1,0,0,0);
+
+   const boundary=Math.min(end,next.getTime());
+   const hour=date.getHours();
+
+   hours[hour][s.subjectId]=
+   (hours[hour][s.subjectId]||0)+
+   (boundary-cursor)/1000;
+
+   cursor=boundary;
+  }
+ });
+
+ const max=Math.max(
+  1800,
+  ...hours.map(h=>Object.values(h).reduce((a,b)=>a+b,0))
+ );
+
+ ctx.font="10px Vazirmatn";
+ ctx.fillStyle="#a1a1b4";
+ ctx.textAlign="right";
+
+ for(let i=0;i<=4;i++){
+  const y=top+ph-(i/4)*ph;
+
+  ctx.beginPath();
+  ctx.moveTo(left,y);
+  ctx.lineTo(w-right,y);
+  ctx.strokeStyle="#eeedf4";
+  ctx.stroke();
+
+  ctx.fillText(fa(Math.round(max*i/4/60))+"د",left-5,y+3);
+ }
+
+ const step=pw/24;
+ const bw=Math.max(3,step*.57);
+
+ hours.forEach((obj,i)=>{
+  let y=top+ph;
+
+  data.subjects.forEach(s=>{
+   const value=obj[s.id]||0;
+   if(!value)return;
+
+   const bh=value/max*ph;
+   y-=bh;
+
+   ctx.fillStyle=s.color;
+   ctx.fillRect(
+    left+i*step+(step-bw)/2,
+    y,bw,bh
+   );
+  });
+
+  if(i%2===0){
+   ctx.fillStyle="#9999ad";
+   ctx.textAlign="center";
+   ctx.fillText(fa(i),left+i*step+step/2,h-7);
+  }
+ });
+
+ $("legend").innerHTML=data.subjects.map(s=>
+ `<span><i style="background:${s.color}"></i>${s.name}</span>`
+ ).join("");
+}
+
+/* WEEKLY REPORT */
+
+function getSaturday(){
+ const d=new Date();
+ const offset=(d.getDay()+1)%7;
+ d.setDate(d.getDate()-offset);
+ d.setHours(0,0,0,0);
+ return d;
+}
+
+function renderWeek(){
+ const names=[
+  "شنبه","یکشنبه","دوشنبه",
+  "سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"
+ ];
+
+ const start=getSaturday();
+ const days=[];
+
+ for(let i=0;i<7;i++){
+  const d=new Date(start);
+  d.setDate(start.getDate()+i);
+
+  const date=keyDate(d);
+  days.push({
+   name:names[i],
+   date,
+   total:totalForDay(date)
+  });
+ }
+
+ const max=Math.max(3600,...days.map(d=>d.total));
+
+ $("weekList").innerHTML=days.map(day=>{
+  const pieces=data.subjects.map(s=>{
+   const value=data.sessions
+   .filter(x=>x.date===day.date && x.subjectId===s.id)
+   .reduce((a,x)=>a+x.duration,0);
+
+   return `<i style="width:${value/max*100}%;background:${s.color}"></i>`;
+  }).join("");
+
+  return `
+   <div class="week-row">
+    <span class="week-name">${day.name}</span>
+    <div class="week-track">${pieces}</div>
+    <span class="week-time">${format(day.total)}</span>
+   </div>
+  `;
+ }).join("");
+}
+
+/* HISTORY */
+
+function renderHistory(){
+ const list=[...data.sessions]
+ .sort((a,b)=>new Date(b.end)-new Date(a.end))
+ .slice(0,20);
+
+ $("historyCount").textContent=fa(data.sessions.length)+" جلسه";
+
+ if(!list.length){
+  $("historyList").innerHTML=
+  '<div class="empty">هنوز جلسه‌ای ثبت نشده است.</div>';
+  return;
+ }
+
+ $("historyList").innerHTML=list.map(s=>`
+  <div class="history-row">
+   <span class="history-sub">
+    <i style="background:${s.color}"></i>
+    ${s.subjectName}
+    <small style="color:#aaa">${new Date(s.end).toLocaleDateString("fa-IR")}</small>
+   </span>
+   <b class="history-time">${clock(s.duration)}</b>
+   <button class="delete-btn" data-id="${s.id}">×</button>
+  </div>
+ `).join("");
+
+ $("historyList").querySelectorAll(".delete-btn")
+ .forEach(button=>{
+  button.onclick=()=>{
+   if(!confirm("این جلسه حذف شود؟"))return;
+
+   data.sessions=data.sessions.filter(
+    s=>String(s.id)!==button.dataset.id
+   );
+
+   save();
+   renderAll();
+   notify("جلسه حذف شد.");
+  };
+ });
+}
+
+/* EXAM COUNTDOWN */
+
+function renderExam(){
+ if(!data.exam){
+  $("daysLeft").innerHTML='--<small>روز باقی‌مانده</small>';
+  $("examCaption").textContent="تاریخ کنکورت را وارد کن.";
+  return;
+ }
+
+ const target=new Date(data.exam+"T00:00:00");
+ const today=new Date();
+ today.setHours(0,0,0,0);
+
+ const diff=Math.ceil((target-today)/86400000);
+
+ $("daysLeft").innerHTML=
+ `${fa(Math.abs(diff))}<small>${diff<0?"روز از تاریخ گذشته":"روز باقی‌مانده"}</small>`;
+
+ $("examCaption").textContent=
+ "تاریخ هدف: "+target.toLocaleDateString("fa-IR");
+}
+
+/* EVENTS */
+
+$("startBtn").onclick=startTimer;
+$("pauseBtn").onclick=pauseTimer;
+$("stopBtn").onclick=stopTimer;
+
+$("saveGoal").onclick=()=>{
+ const value=Number($("goalInput").value);
+
+ if(!value||value<=0||value>24){
+  notify("هدف باید بین ۰٫۱ تا ۲۴ ساعت باشد.");
+  return;
+ }
+
+ data.goal=value;
+ save();
+ renderAll();
+ notify("هدف روزانه ذخیره شد.");
+};
+
+$("saveExam").onclick=()=>{
+ data.exam=$("examDate").value;
+ save();
+ renderExam();
+ notify("تاریخ کنکور ذخیره شد.");
+};
+
+$("addSubject").onclick=()=>{
+ const name=$("newName").value.trim();
+ const color=$("newColor").value;
+
+ if(!name){
+  notify("نام درس را وارد کن.");
+  return;
+ }
+
+ if(data.subjects.some(s=>s.name===name)){
+  notify("این درس قبلاً اضافه شده است.");
+  return;
+ }
+
+ const id="subject_"+Date.now();
+
+ data.subjects.push({id,name,color});
+ selected=id;
+
+ save();
+ renderSubjects();
+ updateColor();
+ renderChart();
+
+ $("newName").value="";
+ $("modal").classList.remove("show");
+
+ notify("درس جدید اضافه شد.");
+};
+
+$("cancelModal").onclick=()=>$("modal").classList.remove("show");
+
+$("modal").onclick=e=>{
+ if(e.target===$("modal")){
+  $("modal").classList.remove("show");
+ }
+};
+
+/* REFRESH */
+
+function renderAll(){
+ renderGoal();
+ renderStats();
+ renderChart();
+ renderWeek();
+ renderHistory();
+}
+
+$("todayDate").textContent=
+ new Date().toLocaleDateString("fa-IR",{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ });
+
+$("goalInput").value=data.goal;
+$("examDate").value=data.exam;
+
+renderSubjects();
+updateColor();
+renderExam();
+renderAll();
+renderTimer();
+
+window.addEventListener("resize",renderChart);
+
+// Update date-sensitive dashboard after midnight.
+setInterval(()=>{
+ if(window.__sahebehDay!==todayKey()){
+  window.__sahebehDay=todayKey();
+  $("todayDate").textContent=new Date().toLocaleDateString("fa-IR",{
+   weekday:"long",year:"numeric",month:"long",day:"numeric"
+  });
+  renderAll();
+ }
+},30000);
+
+window.__sahebehDay=todayKey();
+
+})();
+</script>
+</body>
+</html>
