@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>NOVA | SAHEBEH TAVASOLI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+:root{--bg:#f6f7fb;--ink:#25263c;--muted:#9293a2}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial;line-height:1.9}
+
+main{max-width:950px;margin:auto;padding:18px 13px}
+
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+
+.logo{font:bold 30px Arial;letter-spacing:4px;direction:ltr}
+
+.tag{font:12px Arial;color:#999}
+
+.owner{text-align:left;direction:ltr}
+
+.owner b{display:block;font: bold 16px Arial}
+
+.owner span{font-size:13px;color:#888}
+
+.card{background:white;border:1px solid #eee;border-radius:23px;padding:20px;margin-bottom:16px;box-shadow:0 8px 25px #2221}
+
+h2{font-size:18px;margin:0 0 15px}
+
+button,input,select{font:inherit;border:1px solid #eee;border-radius:12px;padding:10px;background:white}
+
+button{background:#292b43;color:white;cursor:pointer}
+
+.soft{background:#f0ebff;color:#7955cf}
+
+input[type=color]{width:45px;height:42px;padding:3px}
+
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+
+.muted{font-size:12px;color:var(--muted)}
+
+.ring{width:min(75vw,290px);aspect-ratio:1;border-radius:50%;border:13px solid var(--subject,#a78bfa);margin:20px auto;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 0 25px color-mix(in srgb,var(--subject),transparent 40%);transition:.3s}
+
+.clock{font:bold 52px Arial;direction:ltr}
+
+.subjects{display:flex;flex-wrap:wrap;gap:8px}
+
+.subject{background:white;color:#333;border:1px solid #ddd}
+
+.subject.active{outline:2px solid currentColor}
+
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px}
+
+.progress{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
+
+.progress i{display:block;height:100%;width:0;background:#7d65db}
+
+.chart{display:flex;gap:7px;overflow-x:auto;padding:12px 3px;direction:rtl}
+
+.hour{min-width:67px;text-align:center;background:#fafafa;border-radius:12px;padding:8px 4px}
+
+.hour b{font-size:12px;display:block}
+
+.hour small{font-size:10px;color:#888}
+
+.stack{height:105px;background:#eee;border-radius:8px;display:flex;flex-direction:column-reverse;overflow:hidden;margin:6px auto;width:22px}
+
+.segment{width:100%;min-height:2px}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
+
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
+
+.reward-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin-top:15px}
+
+.symbol{aspect-ratio:1;border-radius:14px;background:#f3f3f6;display:grid;place-items:center;font-size:27px;opacity:.3;filter:grayscale(1)}
+
+.symbol.lit{opacity:1;filter:none;background:#fff8e6;animation:glow 1s infinite alternate}
+
+.symbol.lit.heart{animation:beat .75s infinite}
+
+.symbol.lit.candle{animation:flicker .5s infinite alternate}
+
+.symbol.lit.sprout{animation:growing 1.5s infinite alternate}
+
+@keyframes glow{from{transform:scale(.96);filter:drop-shadow(0 0 3px var(--glow))}to{transform:scale(1.1);filter:drop-shadow(0 0 13px var(--glow))}}
+
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2);filter:drop-shadow(0 0 14px red)}}
+
+@keyframes flicker{from{transform:rotate(-3deg) scale(.98);filter:drop-shadow(0 0 5px orange)}to{transform:rotate(3deg) scale(1.1);filter:drop-shadow(0 0 18px gold)}}
+
+@keyframes growing{from{transform:scale(.9) translateY(3px)}to{transform:scale(1.12) translateY(-3px);filter:drop-shadow(0 0 15px #55d66b)}}
+
+.featured{text-align:center;font-size:60px;min-height:90px}
+
+#celebration{position:fixed;inset:0;pointer-events:none;z-index:20}
+
+#celebration i{position:absolute;width:8px;height:15px;animation:fall 3s linear forwards}
+
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+
+@media(max-width:500px){.reward-grid{grid-template-columns:repeat(6,1fr)}}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+<div>
+
+<div class="logo">NOVA</div>
+
+<div class="tag">Your future is built today</div>
+
+</div>
+
+<div class="owner">
+
+<b>SAHEBEH TAVASOLI</b>
+
+<span>Dentist 🦷</span>
+
+</div>
+
+</header>
+
+<section class="card">
+
+<h2>📅 تاریخ هدف نهایی</h2>
+
+<p id="today" class="muted"></p>
+
+<input id="exam" placeholder="تاریخ شمسی مثل ۱۴۰۶/۰۴/۱۰">
+
+<button class="soft" onclick="saveExam()">ذخیره تاریخ</button>
+
+<h3 id="countdown">تاریخ هدف را وارد کن</h3>
+
+</section>
+
+<section class="card">
+
+<h2>⏳ تایمر مطالعه</h2>
+
+<div class="ring" id="ring">
+
+<span class="muted">زمان باقی‌مانده</span>
+
+<div class="clock" id="clock">60:00</div>
+
+<b id="lesson">زیست</b>
+
+</div>
+
+<div class="row">
+
+مدت جلسه:
+
+<input id="duration" type="number" value="60" min="1" style="width:85px">
+
+</div>
+
+<div class="row" style="margin-top:14px">
+
+<button onclick="startTimer()">شروع</button>
+
+<button class="soft" onclick="pauseTimer()">توقف موقت</button>
+
+<button class="soft" onclick="resetTimer()">شروع دوباره</button>
+
+<button class="soft" onclick="saveSession()">ثبت جلسه</button>
+
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>🎨 درس‌ها و رنگ‌ها</h2>
+
+<div class="subjects" id="subjects"></div>
+
+<hr style="border:0;border-top:1px solid #eee;margin:18px 0">
+
+<h3>افزودن درس دلخواه</h3>
+
+<div class="row">
+
+<input id="newName" placeholder="نام درس">
+
+<input id="newColor" type="color" value="#ff91b5">
+
+<button onclick="addSubject()">افزودن درس +</button>
+
+</div>
+
+<p class="muted">نام و رنگ درس‌های عمومی را هم خودت تعیین کن.</p>
+
+</section>
+
+<section class="card">
+
+<h2>📊 نمودار ساعت‌به‌ساعت مطالعه</h2>
+
+<p class="muted">میزان مطالعه هر درس در هر ساعت از شبانه‌روز</p>
+
+<div class="legend" id="legend"></div>
+
+<div class="chart" id="chart"></div>
+
+</section>
+
+<section class="card">
+
+<h2>🎯 هدف روزانه</h2>
+
+<div class="row">
+
+<label>هدف به ساعت:</label>
+
+<input id="goal" type="number" value="5" min="1" style="width:75px">
+
+<button class="soft" onclick="render()">ذخیره هدف</button>
+
+</div>
+
+<div class="progress"><i id="goalbar"></i></div>
+
+<b id="goaltext"></b>
+
+<div class="featured" id="daily">✨</div>
+
+<p class="muted" style="text-align:center">جایزه روزانه پس از تکمیل هدف روشن می‌شود.</p>
+
+</section>
+
+<section class="card">
+
+<h2>🏆 گنجینه ۱۵۰ نماد</h2>
+
+<p class="muted">هر ۵۰۰ دقیقه مطالعه، یک نماد جدید باز می‌شود.</p>
+
+<div class="subjects" id="filters"></div>
+
+<div class="featured" id="featured">✨</div>
+
+<b id="rewardCount"></b>
+
+<div class="progress"><i id="rewardBar"></i></div>
+
+<p class="muted" id="next"></p>
+
+<div class="reward-grid" id="rewards"></div>
+
+</section>
+
+<section class="card">
+
+<h2>📚 گزارش جلسات</h2>
+
+<h3 id="total"></h3>
+
+<div id="history"></div>
+
+</section>
+
+</main>
+
+<div id="celebration"></div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const symbols=[
+
+{e:'🕯️',c:'candle'},{e:'❤️',c:'heart'},{e:'🌱',c:'sprout'},
+
+{e:'🌙',c:'glow'},{e:'🦋',c:'glow'},{e:'🌻',c:'glow'},
+
+{e:'⭐',c:'glow'},{e:'🌷',c:'glow'},{e:'🔥',c:'glow'},
+
+{e:'💎',c:'glow'},{e:'🌸',c:'glow'},{e:'🪷',c:'glow'},
+
+{e:'🌳',c:'sprout'},{e:'💗',c:'heart'},{e:'☀️',c:'glow'},
+
+{e:'🪴',c:'sprout'},{e:'🕊️',c:'glow'},{e:'🌹',c:'glow'},
+
+{e:'💜',c:'heart'},{e:'✨',c:'glow'}
+
+];
+
+let subjects=JSON.parse(localStorage.getItem('novaSubjects')||'null')||{
+
+ 'زیست':'#a78bfa','فیزیک':'#ffe45c','شیمی':'#62cf91',
+
+ 'ریاضی':'#62a9f5','عمومی':'#ff91b5'
+
+};
+
+let sessions=JSON.parse(localStorage.getItem('novaSessions')||'[]');
+
+let selected='زیست',filter='همه';
+
+let remaining=3600,duration=3600,timer=null,running=false,endAt=0;
+
+let exam=localStorage.getItem('novaExam')||'';
+
+let announced=Number(localStorage.getItem('novaAnnounced')||0);
+
+function save(){
+
+ localStorage.setItem('novaSubjects',JSON.stringify(subjects));
+
+ localStorage.setItem('novaSessions',JSON.stringify(sessions));
+
+}
+
+function dayKey(d=new Date()){
+
+ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+
+}
+
+function mins(arr){return arr.reduce((a,x)=>a+x.minutes,0)}
+
+function allMinutes(){return mins(sessions)}
+
+function todayMinutes(){return mins(sessions.filter(x=>x.day===dayKey()))}
+
+function subjectMinutes(s){return mins(sessions.filter(x=>x.lesson===s))}
+
+function fmt(n){return Math.round(n).toLocaleString('fa-IR')}
+
+function renderSubjects(){
+
+ $('subjects').innerHTML='';
+
+ Object.entries(subjects).forEach(([name,color])=>{
+
+  let b=document.createElement('button');
+
+  b.className='subject'+(selected===name?' active':'');
+
+  b.style.color=color;
+
+  b.innerHTML=`<i class="dot" style="background:${color}"></i>${name}`;
+
+  b.onclick=()=>{
+
+   selected=name;$('lesson').textContent=name;
+
+   document.documentElement.style.setProperty('--subject',color);
+
+   renderSubjects();
+
+  };
+
+  $('subjects').append(b);
+
+ });
+
+}
+
+function addSubject(){
+
+ let name=$('newName').value.trim(),color=$('newColor').value;
+
+ if(!name)return alert('نام درس را وارد کن');
+
+ if(subjects[name])return alert('این درس قبلاً اضافه شده');
+
+ subjects[name]=color;selected=name;save();
+
+ $('newName').value='';$('lesson').textContent=name;
+
+ document.documentElement.style.setProperty('--subject',color);
+
+ renderSubjects();renderChart();renderRewards();
+
+}
+
+function startTimer(){
+
+ if(running)return;
+
+ if(remaining<=0)resetTimer();
+
+ running=true;endAt=Date.now()+remaining*1000;
+
+ timer=setInterval(()=>{
+
+  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+
+  updateClock();
+
+  if(remaining===0){
+
+   clearInterval(timer);running=false;
+
+   addStudy(duration/60);
+
+   alarm();
+
+  }
+
+ },250);
+
+}
+
+function pauseTimer(){
+
+ if(!running)return;
+
+ remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+
+ clearInterval(timer);running=false;updateClock();
+
+}
+
+function resetTimer(){
+
+ clearInterval(timer);running=false;
+
+ duration=Math.max(1,Number($('duration').value)||60)*60;
+
+ remaining=duration;updateClock();
+
+}
+
+function updateClock(){
+
+ $('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+
+}
+
+function saveSession(){
+
+ if(running){
+
+  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+
+  clearInterval(timer);running=false;
+
+ }
+
+ let studied=Math.floor((duration-remaining)/60);
+
+ if(studied>0)addStudy(studied);
+
+}
+
+function addStudy(minutes){
+
+ sessions.push({
+
+  day:dayKey(),minutes:Math.round(minutes),
+
+  lesson:selected,hour:new Date().getHours(),
+
+  time:new Date().toLocaleTimeString('fa-IR')
+
+ });
+
+ save();render();
+
+}
+
+function alarm(){
+
+ try{
+
+  let ctx=new(window.AudioContext||window.webkitAudioContext)();
+
+  [660,880,990].forEach((f,i)=>{
+
+   let o=ctx.createOscillator(),g=ctx.createGain();
+
+   o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
+
+   g.gain.setValueAtTime(.15,ctx.currentTime+i*.3);
+
+   g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.3+.25);
+
+   o.start(ctx.currentTime+i*.3);o.stop(ctx.currentTime+i*.3+.3);
+
+  });
+
+ }catch(e){}
+
+}
+
+function renderChart(){
+
+ $('chart').innerHTML='';
+
+ $('legend').innerHTML='';
+
+ Object.entries(subjects).forEach(([s,c])=>{
+
+  $('legend').innerHTML+=`<span><i style="background:${c}"></i>${s}</span>`;
+
+ });
+
+ for(let h=0;h<24;h++){
+
+  let arr=sessions.filter(x=>x.day===dayKey()&&x.hour===h);
+
+  let total=mins(arr),box=document.createElement('div');
+
+  box.className='hour';
+
+  let stack=document.createElement('div');stack.className='stack';
+
+  Object.entries(subjects).forEach(([s,c])=>{
+
+   let m=mins(arr.filter(x=>x.lesson===s));
+
+   if(m){
+
+    let seg=document.createElement('div');
+
+    seg.className='segment';seg.style.background=c;
+
+    seg.style.height=Math.max(2,m/60*100)+'%';
+
+    seg.title=s+': '+m+' دقیقه';
+
+    stack.append(seg);
+
+   }
+
+  });
+
+  box.innerHTML=`<b>${fmt(total)} دقیقه</b>`;
+
+  box.append(stack);
+
+  let small=document.createElement('small');
+
+  small.textContent=String(h).padStart(2,'0')+':۰۰';
+
+  box.append(small);$('chart').append(box);
+
+ }
+
+}
+
+function renderRewards(){
+
+ let earned=Math.min(150,Math.floor(subjectMinutes(filter==='همه'?selected:filter)/500));
+
+ let chosen=filter==='همه'?selected:filter;
+
+ let count=filter==='همه'?Math.min(150,Math.floor(allMinutes()/500)):earned;
+
+ $('rewardCount').textContent=fmt(count)+' از ۱۵۰ جایزه';
+
+ $('rewardBar').style.width=count/150*100+'%';
+
+ $('next').textContent=count>=150?'تمام نمادها باز شده‌اند!':
+
+ 'تا جایزه بعدی '+fmt(500-(filter==='همه'?allMinutes():subjectMinutes(chosen))%500)+' دقیقه باقی مانده';
+
+ $('rewards').innerHTML='';
+
+ let icons=[];
+
+ for(let i=0;i<150;i++){
+
+  let obj=symbols[i%symbols.length];
+
+  let isLit=i<count;
+
+  let el=document.createElement('div');
+
+  el.className='symbol '+obj.c+(isLit?' lit':'');
+
+  el.style.setProperty('--glow',subjects[chosen]||'#ffcf45');
+
+  el.textContent=obj.e;
+
+  el.title='جایزه '+(i+1);
+
+  $('rewards').append(el);
+
+  if(isLit)icons.push(obj);
+
+ }
+
+ $('featured').textContent=icons.length?icons[icons.length-1].e:'✨';
+
+ $('featured').style.setProperty('--glow',subjects[chosen]||'#ffcf45');
+
+ $('featured').className='featured '+(icons.length?icons[icons.length-1].c:'');
+
+}
+
+function renderFilters(){
+
+ $('filters').innerHTML='';
+
+ ['همه',...Object.keys(subjects)].forEach(s=>{
+
+  let b=document.createElement('button');
+
+  b.className='subject'+(filter===s?' active':'');
+
+  b.textContent=s;
+
+  b.onclick=()=>{filter=s;renderFilters();renderRewards()};
+
+  $('filters').append(b);
+
+ });
+
+}
+
+function render(){
+
+ let today=todayMinutes(),goal=Math.max(1,Number($('goal').value)||5)*60;
+
+ $('goalbar').style.width=Math.min(100,today/goal*100)+'%';
+
+ $('goaltext').textContent=fmt(today)+' از '+fmt(goal)+' دقیقه';
+
+ $('daily').textContent=today>=goal?'🏆 🌟 ❤️':'✨';
+
+ $('total').textContent=fmt(allMinutes())+' دقیقه مطالعه';
+
+ $('history').innerHTML=sessions.slice(-15).reverse().map(x=>
+
+ `<p>${x.day} | ${x.hour}:۰۰ | ${x.lesson} | ${fmt(x.minutes)} دقیقه</p>`
+
+ ).join('');
+
+ renderChart();renderFilters();renderRewards();
+
+}
+
+function celebrate(){
+
+ let box=$('celebration');box.innerHTML='';
+
+ for(let i=0;i<90;i++){
+
+  let p=document.createElement('i');
+
+  p.style.left=Math.random()*100+'%';
+
+  p.style.background=['#ffcf33','#8b5cf6','#53c98b','#ff719d'][i%4];
+
+  p.style.animationDelay=Math.random()+'s';box.append(p);
+
+ }
+
+ setTimeout(()=>box.innerHTML='',3200);
+
+}
+
+function saveExam(){
+
+ exam=$('exam').value.trim();
+
+ localStorage.setItem('novaExam',exam);updateCountdown();
+
+}
+
+function toEnglish(s){
+
+ return s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+}
+
+function jalaliDate(s){
+
+ let p=toEnglish(s).split(/[\/\-]/).map(Number);
+
+ if(p.length!==3)return null;
+
+ let [jy,jm,jd]=p;
+
+ if(jy<1300||jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))return null;
+
+ let j=[0,31,31,31,31,31,31,30,30,30,30,30,29];
+
+ let days=0;
+
+ for(let i=1;i<jm;i++)days+=j[i];
+
+ days+=jd-1;
+
+ let gy=jy+621;
+
+ let base=new Date(gy,2,21);
+
+ base.setDate(base.getDate()+days);
+
+ return base;
+
+}
+
+function updateCountdown(){
+
+ if(!exam){$('countdown').textContent='تاریخ هدف را وارد کن';return}
+
+ let d=jalaliDate(exam);
+
+ if(!d){$('countdown').textContent='تاریخ را به شکل ۱۴۰۶/۰۴/۱۰ وارد کن';return}
+
+ let diff=d.getTime()-Date.now();
+
+ if(diff<=0){$('countdown').textContent='به هدف نهایی رسیدی! 🎉';return}
+
+ $('countdown').textContent=
+
+ fmt(Math.floor(diff/86400000))+' روز و '+
+
+ fmt(Math.floor(diff%86400000/3600000))+' ساعت باقی مانده';
+
+}
+
+$('today').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date());
+
+$('exam').value=exam;
+
+renderSubjects();
+
+resetTimer();
+
+render();
+
+updateCountdown();
+
+setInterval(updateCountdown,60000);
+
+</script>
+
+</body>
+
+</html>
