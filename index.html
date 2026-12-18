@@ -1,0 +1,1052 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAHEBEH | Study Universe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#171021;
+ --panel:#30243c;
+ --purple:#bb83ff;
+ --pink:#e6a8d1;
+ --gold:#f4d39b;
+ --green:#9cdbad;
+ --text:#fff8ff;
+ --muted:#c0b3c9;
+ --line:#ffffff22;
+}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 10% 5%,#704d7d55,transparent 35%),
+ radial-gradient(ellipse at 90% 85%,#a16a9250,transparent 35%),
+ linear-gradient(135deg,#171020,#302039 55%,#21162c);
+ color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ font-size:13px;
+ min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+*{scrollbar-color:#8f6ca7 transparent}
+
+.app{
+ max-width:1450px;
+ margin:auto;
+ padding:22px;
+ display:grid;
+ grid-template-columns:220px minmax(0,1fr);
+ gap:20px;
+}
+.sidebar,.card,.stat{
+ background:linear-gradient(145deg,#ffffff13,#ffffff05);
+ border:1px solid var(--line);
+ backdrop-filter:blur(20px);
+ box-shadow:0 12px 40px #00000020;
+}
+.sidebar{
+ border-radius:27px;
+ padding:23px 15px;
+ min-height:calc(100vh - 44px);
+ position:relative;
+ overflow:hidden;
+}
+.brand{
+ text-align:center;
+ padding:15px 0 30px;
+}
+.brand h1{
+ font-family:Georgia,serif;
+ font-size:34px;
+ letter-spacing:5px;
+ margin:0;
+ color:#f7d8f3;
+ text-shadow:0 0 22px #d8a4ff99;
+ direction:ltr;
+}
+.brand p{
+ font-size:9px;
+ letter-spacing:4px;
+ color:#cbb6d7;
+ direction:ltr;
+}
+.brand-icon{
+ font-size:35px;
+ display:block;
+ margin-bottom:12px;
+ filter:drop-shadow(0 0 13px #dba6ff);
+}
+.menu{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.menu button{
+ color:#eee0f5;
+ background:transparent;
+ border:1px solid transparent;
+ padding:12px 14px;
+ text-align:right;
+ border-radius:15px;
+ transition:.3s;
+}
+.menu button:hover,.menu button.active{
+ background:linear-gradient(100deg,#a66cce88,#78538d55);
+ border-color:#e4b7ff55;
+ box-shadow:0 0 22px #bd80e544;
+}
+.dream{
+ position:absolute;
+ bottom:30px;
+ width:85%;
+ text-align:center;
+ color:#e7c9ed;
+ font-size:17px;
+ font-style:italic;
+}
+.main{min-width:0}
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding:10px 4px 23px;
+ border-bottom:1px solid var(--line);
+ margin-bottom:20px;
+}
+.top-title h2{
+ font-size:23px;
+ margin:0;
+ font-weight:500;
+}
+.top-title p{
+ margin:4px 0 0;
+ color:var(--muted);
+ font-size:11px;
+}
+.profile{
+ width:45px;height:45px;
+ border-radius:50%;
+ border:2px solid #e6b9ff;
+ background:linear-gradient(135deg,#9b6db4,#e8b3d4);
+ display:grid;place-items:center;
+ font-size:23px;
+ box-shadow:0 0 18px #dba3ff77;
+}
+.hero{
+ background:linear-gradient(115deg,#67447799,#a16a8977,#43325199);
+ border:1px solid #ffffff30;
+ border-radius:23px;
+ padding:19px;
+ margin-bottom:17px;
+}
+.hero h2{margin:0;font-size:19px}
+.hero p{color:#ead9eb;font-size:11px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:17px;
+}
+.stat{
+ padding:15px;
+ border-radius:18px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.stat-icon{
+ font-size:25px;
+ filter:drop-shadow(0 0 9px #e2b4ff);
+}
+.stat b{
+ display:block;
+ font-size:24px;
+ font-weight:500;
+ direction:ltr;
+ text-align:right;
+}
+.stat small{color:#d1c2d7;font-size:10px}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(12,minmax(0,1fr));
+ gap:15px;
+}
+.card{
+ border-radius:22px;
+ padding:18px;
+ min-width:0;
+}
+.card h3{
+ font-size:14px;
+ margin:0 0 15px;
+ font-weight:500;
+}
+.col-3{grid-column:span 3}
+.col-4{grid-column:span 4}
+.col-5{grid-column:span 5}
+.col-6{grid-column:span 6}
+.col-7{grid-column:span 7}
+.col-8{grid-column:span 8}
+.col-12{grid-column:span 12}
+
+.muted{color:var(--muted);font-size:10px}
+input{
+ background:#ffffff12;
+ color:white;
+ border:1px solid #ffffff35;
+ border-radius:11px;
+ padding:10px;
+ outline:none;
+}
+input:focus{border-color:#d6a4ff}
+input::placeholder{color:#b6a4bf}
+.btn{
+ background:linear-gradient(120deg,#a66bd0,#754b91);
+ border:1px solid #e6b7ff66;
+ color:white;
+ border-radius:12px;
+ padding:9px 15px;
+ box-shadow:0 4px 16px #a36bc533;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn.gold{
+ background:linear-gradient(120deg,#b58a54,#75552f);
+ border-color:#f6d5a5;
+}
+.btn.soft{background:#ffffff12;box-shadow:none}
+
+/* DAILY REWARD */
+
+.reward-layout{
+ display:grid;
+ grid-template-columns:190px 1fr;
+ gap:18px;
+ align-items:center;
+}
+.candle-box{
+ min-height:190px;
+ border-radius:20px;
+ background:
+ radial-gradient(circle at 50% 70%,#d89a6255,transparent 45%),
+ linear-gradient(145deg,#281b32,#483049);
+ border:1px solid #f3d2a655;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+.candle{
+ font-size:73px;
+ filter:drop-shadow(0 0 13px #ffbb69);
+ animation:candleFloat 3s ease-in-out infinite;
+}
+.flame{
+ position:absolute;
+ top:28px;
+ font-size:25px;
+ color:#ffe4a3;
+ filter:drop-shadow(0 0 12px #ffb34e);
+ animation:flicker .8s infinite alternate;
+}
+.candle-box small{color:#e8c9a5}
+@keyframes flicker{
+ from{transform:scale(.85) rotate(-5deg);opacity:.7}
+ to{transform:scale(1.15) rotate(5deg);opacity:1}
+}
+@keyframes candleFloat{
+ 50%{transform:translateY(-5px)}
+}
+.reward-info h2{font-size:19px;margin:0 0 8px}
+.reward-info p{color:#d5c5dc;font-size:11px}
+.reward-light{
+ height:7px;
+ background:#ffffff18;
+ border-radius:20px;
+ overflow:hidden;
+ margin:16px 0;
+}
+.reward-light i{
+ display:block;height:100%;
+ width:0;
+ background:linear-gradient(90deg,#bd83ff,#f6c6e2,#ffdb9a);
+ box-shadow:0 0 12px #dba6ff;
+ transition:width .5s;
+}
+.reward-grid{
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ gap:9px;
+ margin-top:15px;
+}
+.symbol{
+ aspect-ratio:1;
+ border-radius:13px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ border:1px solid #ffffff18;
+ display:grid;
+ place-items:center;
+ filter:grayscale(1);
+ opacity:.28;
+ transition:.3s;
+ position:relative;
+}
+.symbol img{
+ width:65%;
+ height:65%;
+ object-fit:contain;
+}
+.symbol.lit{
+ filter:none;
+ opacity:1;
+ border-color:#d4a3fa99;
+ background:radial-gradient(circle,#a57bc844,#ffffff0b);
+ box-shadow:0 0 14px #c28afa44;
+ animation:symbolGlow 2.5s infinite alternate;
+}
+.symbol.today{
+ outline:2px solid #f4d29a;
+}
+@keyframes symbolGlow{
+ from{box-shadow:0 0 5px #c28afa33}
+ to{box-shadow:0 0 17px #dcaaff88}
+}
+.gallery{display:none}
+.gallery.show{display:block;animation:appear .5s}
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:none}
+}
+
+/* PROGRESS */
+.progress-bar{
+ height:8px;
+ border-radius:20px;
+ background:#ffffff18;
+ overflow:hidden;
+ margin:13px 0;
+}
+.progress-bar i{
+ display:block;
+ height:100%;
+ background:linear-gradient(90deg,#a56ae1,#e8b3e1);
+ border-radius:20px;
+}
+.progress-line{
+ height:7px;
+ background:#ffffff20;
+ border-radius:20px;
+ margin:12px 0;
+}
+.progress-line i{
+ display:block;
+ height:100%;
+ border-radius:20px;
+ background:linear-gradient(90deg,#bd83ff,#efb8e4);
+}
+
+/* TIMER */
+.timer-area{text-align:center}
+.ring{
+ width:205px;
+ height:205px;
+ border-radius:50%;
+ margin:10px auto 18px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ border:8px solid var(--timerColor,#c08bff);
+ box-shadow:0 0 30px #bd8cff44,inset 0 0 25px #bd8cff19;
+ transition:.3s;
+}
+.clock{
+ font-family:Arial;
+ font-size:43px;
+ direction:ltr;
+ font-weight:bold;
+}
+#lesson{font-size:15px}
+.quick{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px}
+.quick button{
+ background:#ffffff12;
+ color:#ead9f5;
+ border:1px solid #ffffff20;
+ border-radius:10px;
+ padding:7px 12px;
+}
+.timer-actions{
+ display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+ margin-top:15px;
+}
+.subjects{display:flex;gap:8px;flex-wrap:wrap}
+.subject{
+ padding:8px 12px;
+ background:#ffffff0b;
+ color:white;
+ border:1px solid #ffffff25;
+ border-radius:12px;
+}
+.subject.active{outline:2px solid #d5a4ff}
+.dot{
+ display:inline-block;
+ width:9px;height:9px;
+ border-radius:50%;
+ margin-left:6px;
+}
+
+/* CHARTS */
+.chart{
+ display:flex;
+ gap:7px;
+ overflow-x:auto;
+ direction:rtl;
+ padding:10px 0;
+}
+.hour{
+ min-width:51px;
+ text-align:center;
+ background:#ffffff0a;
+ border-radius:12px;
+ padding:8px 4px;
+}
+.hour b{font-size:10px}
+.hour small{font-size:9px;color:var(--muted)}
+.stack{
+ width:19px;
+ height:95px;
+ margin:8px auto;
+ background:#ffffff13;
+ border-radius:7px;
+ display:flex;
+ flex-direction:column-reverse;
+ overflow:hidden;
+}
+.segment{width:100%;min-height:2px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px}
+.legend i{
+ display:inline-block;width:9px;height:9px;
+ border-radius:50%;margin-left:4px;
+}
+
+/* GOAL */
+.goal-circle{
+ width:190px;height:190px;
+ border-radius:50%;
+ margin:15px auto;
+ display:grid;
+ place-items:center;
+ background:conic-gradient(#c18bff var(--percent,0%),#ffffff17 0);
+ box-shadow:0 0 24px #c18bff22;
+}
+.goal-inner{
+ width:82%;height:82%;
+ background:#2c2039;
+ border-radius:50%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.goal-percent{font-size:35px;font-family:Arial}
+.goal-inner small{color:#c6b5d0}
+
+/* HISTORY */
+.history-item{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ padding:10px 0;
+ border-bottom:1px solid #ffffff15;
+ font-size:11px;
+}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.report-box{
+ background:#ffffff0c;
+ border:1px solid #ffffff13;
+ padding:12px;
+ border-radius:13px;
+}
+.report-box b{font-size:19px;display:block}
+footer{text-align:center;color:#b5a2c0;padding:25px;font-size:10px}
+
+@media(max-width:850px){
+ .app{grid-template-columns:1fr;padding:12px}
+ .sidebar{min-height:auto;padding:10px}
+ .brand{padding:5px}
+ .brand-icon,.dream{display:none}
+ .brand h1{font-size:23px}
+ .menu{flex-direction:row;overflow-x:auto}
+ .menu button{white-space:nowrap;padding:8px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .col-3,.col-4,.col-5,.col-6,.col-7,.col-8{grid-column:span 6}
+}
+@media(max-width:520px){
+ .col-3,.col-4,.col-5,.col-6,.col-7,.col-8{grid-column:span 12}
+ .reward-layout{grid-template-columns:110px 1fr;gap:10px}
+ .candle-box{min-height:145px}
+ .candle{font-size:53px}
+ .reward-grid{grid-template-columns:repeat(6,1fr)}
+ .card{padding:14px}
+ .top-title h2{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">
+  <span class="brand-icon">🦋</span>
+  <h1>SAHEBEH</h1>
+  <p>STUDY UNIVERSE</p>
+ </div>
+ <nav class="menu">
+  <button class="active" onclick="go('dashboard',this)">⌂ داشبورد</button>
+  <button onclick="go('timerCard',this)">◷ مطالعه</button>
+  <button onclick="go('rewardCard',this)">✧ گنجینه جوایز</button>
+  <button onclick="go('chartCard',this)">▥ نمودارها</button>
+  <button onclick="go('historyCard',this)">▤ گزارش جلسات</button>
+  <button onclick="go('goalCard',this)">◎ اهداف</button>
+ </nav>
+ <div class="dream">Dream Big ♡</div>
+</aside>
+
+<main class="main" id="dashboard">
+
+<header class="topbar">
+ <div class="top-title">
+  <h2>Sahebeh Dentist 🦷</h2>
+  <p>هر ساعت، یک قدم نزدیک‌تر به رؤیاهایت...</p>
+ </div>
+ <div class="profile">👑</div>
+</header>
+
+<section class="hero">
+ <h2>به جهان اختصاصی خودت خوش آمدی ✨</h2>
+ <p id="today"></p>
+ <div class="stats">
+  <div class="stat">
+   <span class="stat-icon">📚</span>
+   <div><b id="heroHours">0</b><small>ساعت مطالعه امروز</small></div>
+  </div>
+  <div class="stat">
+   <span class="stat-icon">✧</span>
+   <div><b id="heroDays">0</b><small>روزهای موفق</small></div>
+  </div>
+  <div class="stat">
+   <span class="stat-icon">◷</span>
+   <div><b id="heroTotal">0</b><small>ساعت کل مطالعه</small></div>
+  </div>
+  <div class="stat">
+   <span class="stat-icon">🏆</span>
+   <div><b id="heroRewards">0</b><small>جوایز آزادشده</small></div>
+  </div>
+ </div>
+</section>
+
+<div class="grid">
+
+<section class="card col-12" id="rewardCard">
+ <h3>✧ گنجینه اختصاصی ۱۵۰ روزه</h3>
+ <div class="reward-layout">
+  <div class="candle-box" id="candleBox">
+   <div class="flame">✦</div>
+   <div class="candle">🕯️</div>
+   <small>YOUR DAILY MAGIC</small>
+  </div>
+  <div class="reward-info">
+   <h2 id="rewardTitle">جایزه امروزت منتظر توست</h2>
+   <p id="rewardStatus">با ۵ ساعت مطالعه، نماد امروزت را روشن کن.</p>
+   <div class="reward-light"><i id="rewardBar"></i></div>
+   <b id="rewardCount">0 / 150</b>
+   <p class="muted">هر روز موفق، یک نماد منحصربه‌فرد به گنجینه‌ات اضافه می‌کند.</p>
+   <button class="btn gold" onclick="toggleGallery()">مشاهده تمام گنجینه ✨</button>
+  </div>
+ </div>
+
+ <div class="gallery" id="gallery">
+  <div class="progress-bar"><i id="galleryBar" style="width:0%"></i></div>
+  <div class="reward-grid" id="rewards"></div>
+ </div>
+</section>
+
+<section class="card col-4">
+ <h3>◷ تاریخ هدف نهایی</h3>
+ <p class="muted">تاریخ آزمون را وارد کن</p>
+ <input id="exam" placeholder="1406/04/10" style="width:100%;direction:ltr">
+ <button class="btn" onclick="saveExam()" style="margin-top:10px">ذخیره تاریخ</button>
+ <h3 id="countdown">منتظر تاریخ هدفت هستیم...</h3>
+</section>
+
+<section class="card col-4">
+ <h3>📖 پیشرفت مطالعه امروز</h3>
+ <div class="goal-circle" id="goalCircle">
+  <div class="goal-inner">
+   <div class="goal-percent" id="goalPercent">0%</div>
+   <small id="goalHours">0 از 5 ساعت</small>
+  </div>
+ </div>
+ <p class="muted" id="goaltext" style="text-align:center"></p>
+</section>
+
+<section class="card col-4">
+ <h3>✧ تنظیم هدف روزانه</h3>
+ <p class="muted">چند ساعت در روز می‌خواهی مطالعه کنی؟</p>
+ <input id="goal" type="number" value="5" min="1" max="24" style="width:90px;direction:ltr">
+ <span>ساعت</span>
+ <button class="btn" onclick="render()" style="margin-top:12px">ذخیره هدف</button>
+ <p class="muted">جایزه روزانه پس از ۵ ساعت مطالعه فعال می‌شود.</p>
+</section>
+
+<section class="card col-7" id="timerCard">
+ <h3 style="text-align:center">⏳ تایمر هوشمند مطالعه</h3>
+ <div class="ring" id="ring">
+  <small class="muted">زمان باقی‌مانده</small>
+  <div class="clock" id="clock">60:00</div>
+  <b id="lesson">زیست</b>
+ </div>
+ <div style="text-align:center">
+  مدت جلسه:
+  <input id="duration" type="number" value="60" min="1" max="600" style="width:75px;direction:ltr">
+  دقیقه
+ </div>
+ <div class="quick">
+  <button onclick="setDuration(25)">25 دقیقه</button>
+  <button onclick="setDuration(50)">50 دقیقه</button>
+  <button onclick="setDuration(90)">90 دقیقه</button>
+  <button onclick="setDuration(120)">120 دقیقه</button>
+ </div>
+ <div class="timer-actions">
+  <button class="btn" onclick="startTimer()">شروع مطالعه</button>
+  <button class="btn soft" onclick="pauseTimer()">توقف</button>
+  <button class="btn soft" onclick="resetTimer()">شروع مجدد</button>
+  <button class="btn gold" onclick="saveSession()">ثبت جلسه</button>
+ </div>
+ <p class="muted" id="timerStatus" style="text-align:center">آماده‌ای؟ رؤیاهات منتظر تو هستند.</p>
+</section>
+
+<section class="card col-5">
+ <h3>🎨 مدیریت درس‌ها</h3>
+ <div class="subjects" id="subjects"></div>
+ <hr style="border-color:#ffffff18;margin:18px 0">
+ <p class="muted">افزودن درس جدید</p>
+ <input id="newName" placeholder="نام درس">
+ <input id="newColor" type="color" value="#c18bff">
+ <button class="btn" onclick="addSubject()">افزودن +</button>
+ <p class="muted">رنگ درس در تایمر و نمودار استفاده می‌شود.</p>
+</section>
+
+<section class="card col-12" id="chartCard">
+ <h3>▥ نمودار مطالعه ساعت‌به‌ساعت</h3>
+ <div class="legend" id="legend"></div>
+ <div class="chart" id="chart"></div>
+</section>
+
+<section class="card col-12">
+ <h3>📅 گزارش هفتگی مطالعه</h3>
+ <div class="chart" id="weekly"></div>
+ <div class="report-grid">
+  <div class="report-box">
+   <span class="muted">میانگین روزانه</span>
+   <b id="average">0 ساعت</b>
+  </div>
+  <div class="report-box">
+   <span class="muted">بهترین روز</span>
+   <b id="bestDay">—</b>
+  </div>
+ </div>
+</section>
+
+<section class="card col-12" id="historyCard">
+ <h3>📚 تاریخچه جلسات مطالعه</h3>
+ <h3 id="total">0 دقیقه مطالعه</h3>
+ <div id="history"></div>
+ <div class="row" style="display:flex;gap:8px;margin-top:15px">
+  <button class="btn" onclick="exportCSV()">خروجی CSV</button>
+  <button class="btn soft" onclick="clearHistory()">پاک کردن تاریخچه</button>
+ </div>
+</section>
+
+</div>
+<footer>SAHEBEH DENTIST 🦷 · YOUR FUTURE IS BUILT TODAY</footer>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const symbols=[
+'🕯️','🌱','💎','🌙','🌸','🔮','🦋','⭐','🌳','👑',
+'🏮','🪷','🌹','🪻','🌺','🌼','🪴','🍃','🌿','🌾',
+'💠','💍','✨','🌟','☄️','🌌','🌠','☀️','🌤️','❄️',
+'🪸','🐚','🦢','🦚','🦩','🪶','🦉','🦌','🐬','🐳',
+'🐠','🪼','🦭','🐧','🦋','🐝','🦔','🦊','🦄','🐉',
+'🍓','🍒','🍑','🍇','🍉','🍋','🍊','🥝','🥥','🍍',
+'🍎','🍐','🫐','🥭','🍯','🧁','🍬','🍡','🎀','💝',
+'💖','💫','🌈','🌛','🌜','🌚','🌝','☁️','🌧️','🌊',
+'💧','🫧','💐','🏵️','🪺','🪹','🪵','🌵','🌴','🌲',
+'🌳','🍀','🪴','🌻','🌷','🥀','🪻','🪷','🌺','🌼',
+'🏆','🥇','🎖️','🎁','🎐','🪭','🎨','🪄','🎇','🎆',
+'🔑','🗝️','🧿','🪬','📜','📖','📚','✒️','🖋️','🪶',
+'🏰','🗼','⛲','🪞','🧚','🧝','🪽','🪄','🕊️','🦚',
+'💜','🩷','🤍','🩵','💛','💚','🧡','❤️','🌺','🌷',
+'🌹','🪷','🌸','🌻','🌼','🌿','🍃','🌱','💎','👑'
+];
+
+function emojiURL(e){
+ const code=[...e].map(x=>x.codePointAt(0).toString(16))
+ .filter(x=>x!=='fe0f').join('-');
+ return 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/'+code+'.png';
+}
+
+let subjects=JSON.parse(localStorage.getItem('novaSubjects'))||{
+ 'زیست':'#c18bff',
+ 'فیزیک':'#72c9ee',
+ 'شیمی':'#8cdaa9',
+ 'ریاضی':'#f1b1d6',
+ 'عمومی':'#e9c78e'
+};
+
+let sessions=JSON.parse(localStorage.getItem('novaSessions'))||[];
+let selected='زیست';
+let remaining=3600,duration=3600,timer=null,running=false,endAt=0;
+let exam=localStorage.getItem('novaExam')||'';
+
+function dayKey(d=new Date()){
+ return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function mins(a){return a.reduce((s,x)=>s+x.minutes,0)}
+function todayMinutes(){return mins(sessions.filter(x=>x.day===dayKey()))}
+function allMinutes(){return mins(sessions)}
+
+function rewardDays(){
+ let days={};
+ sessions.forEach(x=>{
+  days[x.day]=(days[x.day]||0)+x.minutes;
+ });
+ return Object.keys(days).filter(d=>days[d]>=300).sort();
+}
+
+function save(){
+ localStorage.setItem('novaSubjects',JSON.stringify(subjects));
+ localStorage.setItem('novaSessions',JSON.stringify(sessions));
+}
+
+function go(id,btn){
+ $(id).scrollIntoView({behavior:'smooth'});
+ document.querySelectorAll('.menu button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+function renderSubjects(){
+ $('subjects').innerHTML='';
+ Object.entries(subjects).forEach(([name,color])=>{
+  let b=document.createElement('button');
+  b.className='subject'+(selected===name?' active':'');
+  b.innerHTML=`<i class="dot" style="background:${color}"></i>${name}`;
+  b.onclick=()=>{
+   selected=name;
+   $('lesson').textContent=name;
+   $('ring').style.setProperty('--timerColor',color);
+   renderSubjects();
+  };
+  $('subjects').append(b);
+ });
+}
+
+function addSubject(){
+ let name=$('newName').value.trim();
+ let color=$('newColor').value;
+ if(!name)return alert('نام درس را وارد کن');
+ if(subjects[name])return alert('این درس وجود دارد');
+ subjects[name]=color;
+ selected=name;
+ $('newName').value='';
+ save();renderSubjects();render();
+}
+
+function setDuration(n){
+ $('duration').value=n;
+ resetTimer();
+}
+
+function updateClock(){
+ $('clock').textContent=
+ String(Math.floor(remaining/60)).padStart(2,'0')+':'+
+ String(remaining%60).padStart(2,'0');
+}
+
+function startTimer(){
+ if(running)return;
+ if(remaining<=0)resetTimer();
+ running=true;
+ endAt=Date.now()+remaining*1000;
+ $('timerStatus').textContent='در حال مطالعه '+selected;
+ timer=setInterval(()=>{
+  remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  updateClock();
+  if(remaining===0){
+   clearInterval(timer);running=false;
+   addStudy(Math.round(duration/60));
+   alarm();
+   $('timerStatus').textContent='جلسه کامل شد! آفرین 🌟';
+   resetTimer();
+  }
+ },250);
+}
+
+function pauseTimer(){
+ if(!running)return;
+ remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+ clearInterval(timer);running=false;
+ updateClock();
+ $('timerStatus').textContent='جلسه متوقف شد.';
+}
+
+function resetTimer(){
+ clearInterval(timer);running=false;
+ duration=Math.max(1,Math.min(600,Number($('duration').value)||60))*60;
+ remaining=duration;
+ updateClock();
+ $('timerStatus').textContent='آماده شروع مطالعه';
+}
+
+function saveSession(){
+ if(running)pauseTimer();
+ let studied=Math.floor((duration-remaining)/60);
+ if(studied>0){
+  addStudy(studied);
+  resetTimer();
+ }else alert('هنوز زمانی برای ثبت وجود ندارد.');
+}
+
+function addStudy(minutes){
+ sessions.push({
+  day:dayKey(),
+  minutes:Math.round(minutes),
+  lesson:selected,
+  hour:new Date().getHours(),
+  time:new Date().toLocaleTimeString('fa-IR')
+ });
+ save();render();
+}
+
+function alarm(){
+ try{
+  let ctx=new(window.AudioContext||window.webkitAudioContext)();
+  [660,880,990].forEach((f,i)=>{
+   let o=ctx.createOscillator(),g=ctx.createGain();
+   o.frequency.value=f;
+   o.connect(g);g.connect(ctx.destination);
+   g.gain.setValueAtTime(.12,ctx.currentTime+i*.3);
+   g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.3+.25);
+   o.start(ctx.currentTime+i*.3);
+   o.stop(ctx.currentTime+i*.3+.3);
+  });
+ }catch(e){}
+}
+
+/* REWARDS */
+function renderRewards(){
+ let days=rewardDays();
+ let achieved=todayMinutes()>=300;
+ let index=achieved?days.length-1:days.length;
+ index=Math.min(149,Math.max(0,index));
+ let symbol=symbols[index];
+
+ $('rewardTitle').textContent=achieved?
+ 'جایزه امروزت آزاد شد ✨':'شمع رؤیاهایت هنوز روشن است';
+ $('rewardStatus').textContent=achieved?
+ '۵ ساعت مطالعه را کامل کردی. این نماد متعلق به توست.':
+ 'فقط '+fmt(Math.max(0,300-todayMinutes()))+' دقیقه تا روشن شدن جایزه باقی مانده.';
+ $('rewardCount').textContent=Math.min(150,days.length)+' / 150';
+ $('rewardBar').style.width=Math.min(100,todayMinutes()/300*100)+'%';
+ $('galleryBar').style.width=Math.min(100,days.length/150*100)+'%';
+ $('candleBox').style.boxShadow=achieved?'0 0 35px #e9b87966':'none';
+
+ $('rewards').innerHTML='';
+ for(let i=0;i<150;i++){
+  let el=document.createElement('div');
+  el.className='symbol'+(i<days.length?' lit':'')+(i===index?' today':'');
+  let im=document.createElement('img');
+  im.src=emojiURL(symbols[i]);
+  im.alt='جایزه '+(i+1);
+  im.loading='lazy';
+  el.append(im);
+  el.title=(i<days.length?'آزاد شده':'قفل')+' - روز '+(i+1);
+  $('rewards').append(el);
+ }
+}
+
+function toggleGallery(){
+ $('gallery').classList.toggle('show');
+}
+
+/* CHART */
+function renderChart(){
+ $('chart').innerHTML='';
+ $('legend').innerHTML='';
+ Object.entries(subjects).forEach(([s,c])=>{
+  $('legend').innerHTML+=`<span><i style="background:${c}"></i>${s}</span>`;
+ });
+ let order=[...Array(18)].map((_,i)=>i+6).concat([...Array(6)].map((_,i)=>i));
+ order.forEach(h=>{
+  let arr=sessions.filter(x=>x.day===dayKey()&&x.hour===h);
+  let total=mins(arr);
+  let box=document.createElement('div');
+  box.className='hour';
+  let stack=document.createElement('div');
+  stack.className='stack';
+  Object.entries(subjects).forEach(([s,c])=>{
+   let m=mins(arr.filter(x=>x.lesson===s));
+   if(m){
+    let seg=document.createElement('div');
+    seg.className='segment';
+    seg.style.background=c;
+    seg.style.height=Math.max(2,m/60*100)+'%';
+    stack.append(seg);
+   }
+  });
+  box.innerHTML=`<b>${fmt(total)} دقیقه</b>`;
+  box.append(stack);
+  let sm=document.createElement('small');
+  sm.textContent=String(h).padStart(2,'0')+':00';
+  box.append(sm);
+  $('chart').append(box);
+ });
+}
+
+/* GOAL */
+function renderGoal(){
+ let today=todayMinutes();
+ let goal=Math.max(1,Math.min(24,Number($('goal').value)||5))*60;
+ let percent=Math.min(100,today/goal*100);
+ let left=Math.max(0,goal-today);
+ $('goalCircle').style.setProperty('--percent',percent+'%');
+ $('goalPercent').textContent=Math.floor(percent)+'%';
+ $('goalHours').textContent=(today/60).toFixed(1)+' از '+goal/60+' ساعت';
+ $('goaltext').textContent=left===0?'هدف امروز کامل شد 🏆':Math.ceil(left/60)+' ساعت باقی مانده';
+}
+
+/* WEEKLY */
+function renderWeekly(){
+ $('weekly').innerHTML='';
+ let now=new Date(),days=[];
+ for(let i=6;i>=0;i--){
+  let d=new Date(now);d.setDate(now.getDate()-i);
+  days.push({date:d,key:dayKey(d),minutes:0});
+ }
+ days.forEach(x=>x.minutes=mins(sessions.filter(s=>s.day===x.key)));
+ days.forEach(x=>{
+  let box=document.createElement('div');
+  box.className='hour';
+  let stack=document.createElement('div');
+  stack.className='stack';
+  let fill=document.createElement('div');
+  fill.style.height=Math.min(100,x.minutes/600*100)+'%';
+  fill.style.background='linear-gradient(#e7b1ee,#9c76d4)';
+  stack.append(fill);
+  box.innerHTML=`<b>${(x.minutes/60).toFixed(1)} ساعت</b>`;
+  box.append(stack);
+  let sm=document.createElement('small');
+  sm.textContent=x.date.toLocaleDateString('fa-IR',{weekday:'short'});
+  box.append(sm);
+  $('weekly').append(box);
+ });
+ let total=days.reduce((a,x)=>a+x.minutes,0);
+ $('average').textContent=(total/7/60).toFixed(1)+' ساعت';
+ let best=[...days].sort((a,b)=>b.minutes-a.minutes)[0];
+ $('bestDay').textContent=best.minutes?(best.minutes/60).toFixed(1)+' ساعت':'—';
+}
+
+/* MAIN */
+function render(){
+ renderGoal();
+ renderRewards();
+ renderChart();
+ renderWeekly();
+ $('total').textContent=fmt(allMinutes())+' دقیقه مطالعه در مجموع';
+ $('heroHours').textContent=(todayMinutes()/60).toFixed(1);
+ $('heroDays').textContent=rewardDays().length;
+ $('heroTotal').textContent=(allMinutes()/60).toFixed(1);
+ $('heroRewards').textContent=Math.min(150,rewardDays().length);
+
+ $('history').innerHTML=sessions.slice(-30).reverse().map(x=>
+ `<div class="history-item">
+ <span>${x.day} | ${String(x.hour).padStart(2,'0')}:00 | ${x.lesson}</span>
+ <b>${fmt(x.minutes)} دقیقه</b>
+ </div>`).join('')||'<p class="muted">هنوز جلسه‌ای ثبت نشده است.</p>';
+}
+
+function exportCSV(){
+ let csv='Date,Hour,Subject,Minutes\n'+sessions.map(x=>
+ `${x.day},${x.hour},${x.lesson},${x.minutes}`).join('\n');
+ let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;a.download='SAHEBEH-study-report.csv';a.click();
+ URL.revokeObjectURL(url);
+}
+
+function clearHistory(){
+ if(!confirm('تمام جلسات مطالعه پاک شوند؟'))return;
+ sessions=[];save();render();
+}
+
+/* EXAM */
+function toEnglish(s){
+ return s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+function jalaliDate(s){
+ let p=toEnglish(s).split(/[\/\-]/).map(Number);
+ if(p.length!==3)return null;
+ let [jy,jm,jd]=p;
+ if(jy<1300||jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))return null;
+ let gy=jy+621;
+ let days=jd-1;
+ let monthDays=[31,31,31,31,31,31,30,30,30,30,30,29];
+ for(let i=1;i<jm;i++)days+=monthDays[i-1];
+ let base=new Date(gy,2,21);
+ base.setDate(base.getDate()+days);
+ return base;
+}
+function saveExam(){
+ exam=$('exam').value.trim();
+ localStorage.setItem('novaExam',exam);
+ updateCountdown();
+}
+function updateCountdown(){
+ if(!exam){$('countdown').textContent='تاریخ هدفت را وارد کن';return}
+ let d=jalaliDate(exam);
+ if(!d){$('countdown').textContent='فرمت: 1406/04/10';return}
+ let diff=d.getTime()-Date.now();
+ if(diff<=0){$('countdown').textContent='به هدف نهایی رسیدی! 🎉';return}
+ $('countdown').textContent=
+ Math.floor(diff/86400000)+' روز و '+
+ Math.floor(diff%86400000/3600000)+' ساعت باقی مانده';
+}
+
+/* INIT */
+$('today').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date());
+$('exam').value=exam;
+renderSubjects();
+resetTimer();
+render();
+updateCountdown();
+setInterval(updateCountdown,60000);
+</script>
+</body>
+</html>
